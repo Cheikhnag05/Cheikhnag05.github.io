@@ -169,13 +169,16 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
         <span data-i18n="demo.badge">Public synthetic demo</span>
       </div>
-      <p data-i18n="pdn.p_proof">Promobile's real telemetry is proprietary, so it can't be published — but the modeling approach can. Below is a small, runnable, public reconstruction: same feature shape, same Random Forest approach, trained on synthetic telemetry with realistic noise and overlap between normal and anomalous traffic, so it isn't a trivially easy toy problem.</p>
+      <p data-i18n="pdn.p_proof">Promobile's real telemetry is proprietary, so it can't be published — but the modeling approach, the API, and the dashboard pattern all can. Below is a small, runnable, public reconstruction: the same Random Forest approach trained on synthetic telemetry with realistic noise and overlap, wrapped in a FastAPI service and a Streamlit dashboard, with 11 example tests — the same shapes as production, standing on synthetic data instead of Promobile's real telemetry.</p>
       <div class="code-block">
         <span class="c-file">synthetic_demo.py</span>
-        <pre><code>clf = RandomForestClassifier(
-    n_estimators=200, max_depth=8,
-    class_weight="balanced", random_state=42
+        <pre><code>from model import FEATURES, build_classifier, make_synthetic_telemetry
+
+X, y = make_synthetic_telemetry()
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.25, stratify=y, random_state=42
 )
+clf = build_classifier()
 clf.fit(X_train, y_train)
 preds = clf.predict(X_test)
 f1 = f1_score(y_test, preds)  # -&gt; 0.975 on this run's holdout</code></pre>
@@ -184,9 +187,30 @@ f1 = f1_score(y_test, preds)  # -&gt; 0.975 on this run's holdout</code></pre>
         <img src="code/network-anomaly-detection/out/feature_importance.png" alt="Feature importance bar chart from the Random Forest trained on synthetic telemetry" loading="lazy">
         <figcaption data-i18n="pdn.proof_caption">Real chart from this repo's demo run — feature importance from a Random Forest trained on synthetic telemetry (F1 ≈ 0.97 on the synthetic holdout set).</figcaption>
       </figure>
+      <div class="code-block">
+        <span class="c-file">api.py</span>
+        <pre><code>@app.post("/predict", response_model=PredictionResponse)
+def predict(reading: TelemetryReading):
+    clf = get_model()
+    try:
+        X = features_from_dict(reading.model_dump())
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+    proba = float(clf.predict_proba(X)[0][1])
+    return PredictionResponse(
+        anomaly=bool(proba &gt;= 0.5),
+        anomaly_probability=round(proba, 4),
+        features_used=FEATURES,
+    )</code></pre>
+      </div>
+      <p class="mono" style="font-size:0.85rem; color:var(--text-mute); margin:-6px 0 16px;" data-i18n="pdn.proof_note2">Same request/response shape as the production service — pydantic validation, a real 422 on a malformed request, a 503 if the model isn't loaded. <code>dashboard.py</code> wraps the same model in a small Streamlit view for a non-technical audience. Both run locally with the commands in the README.</p>
       <div class="proof-links">
         <a class="btn btn-outline" href="code/network-anomaly-detection/README.md" target="_blank" rel="noopener" data-i18n="proof.readme">README</a>
         <a class="btn btn-outline" href="code/network-anomaly-detection/synthetic_demo.py" target="_blank" rel="noopener" data-i18n="pdn.proof_viewcode">View synthetic_demo.py</a>
+        <a class="btn btn-outline" href="code/network-anomaly-detection/model.py" target="_blank" rel="noopener" data-i18n="pdn.proof_viewmodel">View model.py</a>
+        <a class="btn btn-outline" href="code/network-anomaly-detection/api.py" target="_blank" rel="noopener" data-i18n="pdn.proof_viewapi">View api.py</a>
+        <a class="btn btn-outline" href="code/network-anomaly-detection/dashboard.py" target="_blank" rel="noopener" data-i18n="pdn.proof_viewdashboard">View dashboard.py</a>
+        <a class="btn btn-outline" href="code/network-anomaly-detection/tests/test_model.py" target="_blank" rel="noopener" data-i18n="pdn.proof_viewtests">View tests (11 passing)</a>
         <a class="btn btn-outline" href="code/network-anomaly-detection/requirements.txt" target="_blank" rel="noopener" data-i18n="proof.requirements">requirements.txt</a>
       </div>
 
