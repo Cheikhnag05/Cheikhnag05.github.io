@@ -134,4 +134,112 @@ document.addEventListener('DOMContentLoaded', function () {
       else hdr.style.boxShadow = 'none';
     }, { passive: true });
   }
+
+  // ---------------------------------------------------------------
+  // v3 "signal" additions: scroll-progress bar, animated particle
+  // network backdrop, mouse-follow cursor glow. All progressive
+  // enhancement — the page is fully usable if any of this fails.
+  // ---------------------------------------------------------------
+
+  // Scroll progress bar
+  var progress = document.querySelector('.scroll-progress');
+  if (progress) {
+    var updateProgress = function () {
+      var h = document.documentElement;
+      var scrollTop = h.scrollTop || document.body.scrollTop;
+      var scrollHeight = h.scrollHeight - h.clientHeight;
+      var pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+      progress.style.width = pct + '%';
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    updateProgress();
+  }
+
+  // Cursor glow (desktop pointer only — skip on touch devices)
+  var glow = document.querySelector('.cursor-glow');
+  if (glow && window.matchMedia && window.matchMedia('(pointer: fine)').matches && !reduceMotion) {
+    var gx = 0, gy = 0, shown = false;
+    window.addEventListener('mousemove', function (e) {
+      gx = e.clientX; gy = e.clientY;
+      if (!shown) { glow.style.opacity = '1'; shown = true; }
+      glow.style.transform = 'translate(' + gx + 'px,' + gy + 'px) translate(-50%,-50%)';
+    }, { passive: true });
+    window.addEventListener('mouseleave', function () { glow.style.opacity = '0'; });
+  }
+
+  // Particle / network canvas backdrop
+  var canvas = document.getElementById('net-canvas');
+  if (canvas && canvas.getContext && !reduceMotion) {
+    var ctx = canvas.getContext('2d');
+    var W, H, particles, dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    function resize() {
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function makeParticles() {
+      var count = Math.max(28, Math.min(70, Math.round((W * H) / 26000)));
+      particles = [];
+      for (var i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: (Math.random() - 0.5) * 0.28,
+          r: Math.random() * 1.6 + 0.6
+        });
+      }
+    }
+
+    resize();
+    makeParticles();
+    window.addEventListener('resize', function () {
+      resize();
+      makeParticles();
+    });
+
+    var linkDist = 150;
+    var cyan = '53,231,255';
+    var violet = '157,107,255';
+
+    function tick() {
+      ctx.clearRect(0, 0, W, H);
+      var n = particles.length;
+      for (var i = 0; i < n; i++) {
+        var p = particles[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+      }
+      for (i = 0; i < n; i++) {
+        for (var j = i + 1; j < n; j++) {
+          var a = particles[i], b = particles[j];
+          var dx = a.x - b.x, dy = a.y - b.y;
+          var d = Math.sqrt(dx * dx + dy * dy);
+          if (d < linkDist) {
+            var op = (1 - d / linkDist) * 0.35;
+            ctx.strokeStyle = 'rgba(' + (i % 2 === 0 ? cyan : violet) + ',' + op.toFixed(3) + ')';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+      for (i = 0; i < n; i++) {
+        var pt = particles[i];
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + (i % 3 === 0 ? violet : cyan) + ',0.75)';
+        ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
 });

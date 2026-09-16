@@ -5,25 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Network Anomaly Detection — Cheikhna Gueye</title>
 <meta name="description" content="Random Forest network anomaly detection pipeline with a FastAPI backend and Streamlit dashboard, built for Promobile.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1b33'/%3E%3Ctext x='16' y='22' font-size='15' font-family='system-ui' font-weight='700' fill='%23fff' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305070d'/%3E%3Ctext x='16' y='22' font-size='15' font-family='monospace' font-weight='700' fill='%2335e7ff' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 </head>
 <body data-page="projects">
+
+<canvas id="net-canvas"></canvas>
+<div class="grid-overlay"></div>
+<div class="cursor-glow"></div>
+<div class="scroll-progress"></div>
 
 <header class="site-header">
   <nav class="nav">
     <a href="../index.html" class="brand"><span class="brand-mark">CG</span> Cheikhna Gueye</a>
     <ul class="nav-links">
-      <li><a href="../index.html" data-page="home">Home</a></li>
-      <li><a href="../experience.html" data-page="experience">Experience</a></li>
-      <li><a href="../projects.html" data-page="projects">Projects</a></li>
-      <li><a href="../education.html" data-page="education">Education</a></li>
-      <li><a href="../contact.html" data-page="contact">Contact</a></li>
+      <li><a href="../index.html" data-page="home" data-i18n="nav.home">Home</a></li>
+      <li><a href="../experience.html" data-page="experience" data-i18n="nav.experience">Experience</a></li>
+      <li><a href="../projects.html" data-page="projects" data-i18n="nav.projects">Projects</a></li>
+      <li><a href="../education.html" data-page="education" data-i18n="nav.education">Education</a></li>
+      <li><a href="../contact.html" data-page="contact" data-i18n="nav.contact">Contact</a></li>
     </ul>
     <div class="nav-icons">
+      <div class="lang-toggle"><button data-lang="en">EN</button><button data-lang="fr">FR</button></div>
       <a class="icon-btn hide-mobile" href="https://github.com/Cheikhnag05" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.5 0 12.3c0 5.44 3.44 10.05 8.2 11.68.6.11.82-.27.82-.6 0-.29-.01-1.06-.02-2.08-3.34.75-4.04-1.64-4.04-1.64-.55-1.43-1.34-1.82-1.34-1.82-1.09-.77.08-.75.08-.75 1.2.09 1.84 1.26 1.84 1.26 1.07 1.87 2.8 1.33 3.49 1.02.11-.79.42-1.33.76-1.64-2.67-.31-5.47-1.37-5.47-6.1 0-1.35.47-2.45 1.24-3.31-.12-.31-.54-1.57.12-3.28 0 0 1.01-.33 3.3 1.27a11.2 11.2 0 0 1 6.02 0c2.29-1.6 3.3-1.27 3.3-1.27.66 1.71.24 2.97.12 3.28.77.86 1.24 1.96 1.24 3.31 0 4.74-2.81 5.78-5.49 6.09.43.38.81 1.13.81 2.28 0 1.65-.02 2.98-.02 3.38 0 .33.22.72.83.6C20.57 22.34 24 17.74 24 12.3 24 5.5 18.63 0 12 0Z"/></svg>
       </a>
@@ -38,23 +44,22 @@
 </header>
 
 <section class="project-hero">
-  <div class="hero-blobs"><span class="blob blob-1"></span><span class="blob blob-2"></span></div>
   <div class="wrap">
-    <p class="breadcrumb reveal"><a href="../projects.html">Projects</a> / Network Anomaly Detection</p>
-    <h1 class="reveal reveal-d1">Network Anomaly Detection</h1>
-    <p class="org-line reveal reveal-d1">Promobile · Dakar, Senegal — Telecom · 2025–Present</p>
+    <p class="breadcrumb reveal"><a href="../projects.html" data-i18n="nav.projects">Projects</a> / <span data-i18n="pdn.breadcrumb">Network Anomaly Detection</span></p>
+    <h1 class="reveal reveal-d1" data-i18n="pdn.h1">Network Anomaly Detection</h1>
+    <p class="org-line reveal reveal-d1" data-i18n="pdn.org_line">Promobile · Dakar, Senegal — Telecom · 2025–Present</p>
     <div class="tag-row reveal reveal-d2">
-      <span class="tag" style="background:rgba(255,255,255,.1); color:#fff; border-color:rgba(255,255,255,.22);">Python</span>
-      <span class="tag" style="background:rgba(255,255,255,.1); color:#fff; border-color:rgba(255,255,255,.22);">scikit-learn</span>
-      <span class="tag" style="background:rgba(255,255,255,.1); color:#fff; border-color:rgba(255,255,255,.22);">Random Forest</span>
-      <span class="tag" style="background:rgba(255,255,255,.1); color:#fff; border-color:rgba(255,255,255,.22);">FastAPI</span>
-      <span class="tag" style="background:rgba(255,255,255,.1); color:#fff; border-color:rgba(255,255,255,.22);">Streamlit</span>
-      <span class="tag" style="background:rgba(255,255,255,.1); color:#fff; border-color:rgba(255,255,255,.22);">pytest</span>
+      <span class="tag">Python</span>
+      <span class="tag">scikit-learn</span>
+      <span class="tag">Random Forest</span>
+      <span class="tag">FastAPI</span>
+      <span class="tag">Streamlit</span>
+      <span class="tag">pytest</span>
     </div>
     <div class="hero-stat-row reveal reveal-d3">
-      <div class="hero-stat-pill"><div class="v">30%</div><div class="l">Faster incident resolution</div></div>
-      <div class="hero-stat-pill"><div class="v">56</div><div class="l">Automated pytest tests</div></div>
-      <div class="hero-stat-pill"><div class="v">High</div><div class="l">F1-score on held-out data</div></div>
+      <div class="hero-stat-pill hud"><div class="v" data-i18n="pdn.stat1.v">30%</div><div class="l" data-i18n="pdn.stat1.l">Faster incident resolution</div></div>
+      <div class="hero-stat-pill hud"><div class="v" data-i18n="pdn.stat2.v">56</div><div class="l" data-i18n="pdn.stat2.l">Automated pytest tests</div></div>
+      <div class="hero-stat-pill hud"><div class="v" data-i18n="pdn.stat3.v">High</div><div class="l" data-i18n="pdn.stat3.l">F1-score on held-out data</div></div>
     </div>
   </div>
 </section>
@@ -62,81 +67,84 @@
 <section>
   <div class="wrap detail-grid">
     <div class="prose">
-      <h2>The problem</h2>
-      <p>Promobile's network generates a high-volume stream of operational data — well over 8M rows a day once ingestion was fully automated. Buried in that volume were early signals of network anomalies: patterns that, left unnoticed, turned into slower incident resolution and avoidable downtime. Manually triaging that scale of data wasn't sustainable.</p>
+      <h2 data-i18n="pdn.h2_problem">The problem</h2>
+      <p data-i18n="pdn.p_problem">Promobile's network generates a high-volume stream of operational data — well over 8M rows a day once ingestion was fully automated. Buried in that volume were early signals of network anomalies: patterns that, left unnoticed, turned into slower incident resolution and avoidable downtime. Manually triaging that scale of data wasn't sustainable.</p>
 
-      <div class="visual-panel reveal">
+      <div class="visual-panel hud reveal">
+        <div class="corner tl"></div><div class="corner br"></div>
         <div class="vp-head">
-          <h3>System architecture</h3>
-          <span class="vp-sub">Telemetry → features → model → service → dashboard</span>
+          <h3 data-i18n="pdn.arch.title">System architecture</h3>
+          <span class="vp-sub" data-i18n="pdn.arch.sub">Telemetry → features → model → service → dashboard</span>
         </div>
         <div class="flow-diagram">
           <div class="flow-node">
             <div class="fn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12M3 21h18"/></svg></div>
-            <div class="fn-title">Network telemetry</div>
-            <div class="fn-sub">8M+ rows / day</div>
+            <div class="fn-title" data-i18n="pdn.arch.n1.title">Network telemetry</div>
+            <div class="fn-sub" data-i18n="pdn.arch.n1.sub">8M+ rows / day</div>
           </div>
-          <div class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+          <div class="flow-arrow"><span class="pulse"></span></div>
           <div class="flow-node">
             <div class="fn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h13"/></svg></div>
-            <div class="fn-title">Feature pipeline</div>
-            <div class="fn-sub">Python · pandas</div>
+            <div class="fn-title" data-i18n="pdn.arch.n2.title">Feature pipeline</div>
+            <div class="fn-sub" data-i18n="pdn.arch.n2.sub">Python · pandas</div>
           </div>
-          <div class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+          <div class="flow-arrow"><span class="pulse"></span></div>
           <div class="flow-node">
-            <div class="fn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20" opacity="0"/><circle cx="12" cy="6" r="2.4"/><circle cx="6" cy="16" r="2.4"/><circle cx="18" cy="16" r="2.4"/><path d="M12 8.4V12M8 15l2.3-2M16 15l-2.3-2"/></svg></div>
-            <div class="fn-title">Random Forest</div>
-            <div class="fn-sub">Anomaly classifier</div>
+            <div class="fn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="6" r="2.4"/><circle cx="6" cy="16" r="2.4"/><circle cx="18" cy="16" r="2.4"/><path d="M12 8.4V12M8 15l2.3-2M16 15l-2.3-2"/></svg></div>
+            <div class="fn-title" data-i18n="pdn.arch.n3.title">Random Forest</div>
+            <div class="fn-sub" data-i18n="pdn.arch.n3.sub">Anomaly classifier</div>
           </div>
-          <div class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+          <div class="flow-arrow"><span class="pulse"></span></div>
           <div class="flow-node">
             <div class="fn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M8 21h8M12 17v4"/></svg></div>
-            <div class="fn-title">FastAPI service</div>
-            <div class="fn-sub">Serves predictions</div>
+            <div class="fn-title" data-i18n="pdn.arch.n4.title">FastAPI service</div>
+            <div class="fn-sub" data-i18n="pdn.arch.n4.sub">Serves predictions</div>
           </div>
-          <div class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+          <div class="flow-arrow"><span class="pulse"></span></div>
           <div class="flow-node">
             <div class="fn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 13h5"/></svg></div>
-            <div class="fn-title">Streamlit dashboard</div>
-            <div class="fn-sub">Ops team view</div>
+            <div class="fn-title" data-i18n="pdn.arch.n5.title">Streamlit dashboard</div>
+            <div class="fn-sub" data-i18n="pdn.arch.n5.sub">Ops team view</div>
           </div>
         </div>
       </div>
 
-      <h2>The approach</h2>
-      <p>I built a Random Forest classifier trained on historical network telemetry to flag anomalous patterns as they emerge, rather than after they've escalated. Around the model, I built out a full applied ML pipeline rather than a notebook that stops at a metric:</p>
+      <h2 data-i18n="pdn.h2_approach">The approach</h2>
+      <p data-i18n="pdn.p_approach">I built a Random Forest classifier trained on historical network telemetry to flag anomalous patterns as they emerge, rather than after they've escalated. Around the model, I built out a full applied ML pipeline rather than a notebook that stops at a metric:</p>
       <ul>
-        <li><b>Feature pipeline</b> in Python/pandas turning raw network telemetry into model-ready features, with the same data-quality rules used across Promobile's broader reporting.</li>
-        <li><b>FastAPI backend</b> serving predictions, so the model is a callable service rather than a one-off script.</li>
-        <li><b>Streamlit dashboard</b> giving the network operations team a live, non-technical view into flagged anomalies.</li>
-        <li><b>56-test pytest suite</b> covering the pipeline and API, so changes to the model or the data contract don't silently break production.</li>
+        <li data-i18n="pdn.li1"><b>Feature pipeline</b> in Python/pandas turning raw network telemetry into model-ready features, with the same data-quality rules used across Promobile's broader reporting.</li>
+        <li data-i18n="pdn.li2"><b>FastAPI backend</b> serving predictions, so the model is a callable service rather than a one-off script.</li>
+        <li data-i18n="pdn.li3"><b>Streamlit dashboard</b> giving the network operations team a live, non-technical view into flagged anomalies.</li>
+        <li data-i18n="pdn.li4"><b>56-test pytest suite</b> covering the pipeline and API, so changes to the model or the data contract don't silently break production.</li>
       </ul>
 
-      <div class="visual-panel reveal">
+      <div class="visual-panel hud reveal">
+        <div class="corner tl"></div><div class="corner br"></div>
         <div class="vp-head">
-          <h3>Incident resolution time</h3>
-          <span class="vp-sub">Before vs. after the anomaly-detection model</span>
+          <h3 data-i18n="pdn.chart1.title">Incident resolution time</h3>
+          <span class="vp-sub" data-i18n="pdn.chart1.sub">Before vs. after the anomaly-detection model</span>
         </div>
         <div class="bar-compare">
           <div class="bc-row">
-            <div class="bc-label">Before model <span class="bc-val">Baseline</span></div>
+            <div class="bc-label"><span data-i18n="pdn.chart1.row1">Before model</span> <span class="bc-val" data-i18n="pdn.chart1.row1v">Baseline</span></div>
             <div class="bc-track"><div class="bc-fill dim" data-grow-width="100%" style="width:0"></div></div>
           </div>
           <div class="bc-row">
-            <div class="bc-label">With anomaly detection <span class="bc-val">−30%</span></div>
+            <div class="bc-label"><span data-i18n="pdn.chart1.row2">With anomaly detection</span> <span class="bc-val" data-i18n="pdn.chart1.row2v">−30%</span></div>
             <div class="bc-track"><div class="bc-fill" data-grow-width="70%" style="width:0"></div></div>
           </div>
         </div>
         <div class="honesty-note">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-          Bars show relative change (baseline = 100), reflecting the stated 30% reduction — not absolute minutes/hours, which weren't tracked as a public metric.
+          <span data-i18n="pdn.chart1.note">Bars show relative change (baseline = 100), reflecting the stated 30% reduction — not absolute minutes/hours, which weren't tracked as a public metric.</span>
         </div>
       </div>
 
-      <div class="visual-panel reveal">
+      <div class="visual-panel hud reveal">
+        <div class="corner tl"></div><div class="corner br"></div>
         <div class="vp-head">
-          <h3>Test coverage</h3>
-          <span class="vp-sub">56 automated pytest cases across the pipeline &amp; API</span>
+          <h3 data-i18n="pdn.chart2.title">Test coverage</h3>
+          <span class="vp-sub" data-i18n="pdn.chart2.sub">56 automated pytest cases across the pipeline &amp; API</span>
         </div>
         <div class="test-grid">
           <!-- 56 cells -->
@@ -147,57 +155,58 @@
         </div>
       </div>
 
-      <h2>Results</h2>
-      <p>The classifier reaches a high F1-score on held-out network data, and applying it in the resolution workflow cut network incident resolution time by roughly 30% — the same anomaly-detection work reflected in the Telecom KPI Dashboard's data-quality layer.</p>
+      <h2 data-i18n="pdn.h2_results">Results</h2>
+      <p data-i18n="pdn.p_results">The classifier reaches a high F1-score on held-out network data, and applying it in the resolution workflow cut network incident resolution time by roughly 30% — the same anomaly-detection work reflected in the Telecom KPI Dashboard's data-quality layer.</p>
 
-      <h2>What I'd extend next</h2>
-      <p>Longer term, this is a natural candidate for a lightweight drift-monitoring layer on the model itself, and for expanding the feature set with time-series features once more historical seasons of data are available.</p>
+      <h2 data-i18n="pdn.h2_next">What I'd extend next</h2>
+      <p data-i18n="pdn.p_next">Longer term, this is a natural candidate for a lightweight drift-monitoring layer on the model itself, and for expanding the feature set with time-series features once more historical seasons of data are available.</p>
     </div>
 
     <aside>
-      <div class="side-card reveal">
-        <h4>Impact</h4>
+      <div class="side-card hud reveal">
+        <h4 data-i18n="pd.impact">Impact</h4>
         <div class="result-list">
-          <div><div class="r-value">30%</div><div class="r-label">Faster network incident resolution</div></div>
-          <div><div class="r-value">High F1</div><div class="r-label">Random Forest classifier performance</div></div>
-          <div><div class="r-value">56</div><div class="r-label">Automated pytest tests</div></div>
+          <div><div class="r-value">30%</div><div class="r-label" data-i18n="pdn.impact1">Faster network incident resolution</div></div>
+          <div><div class="r-value" data-i18n="pdn.impact2v">High F1</div><div class="r-label" data-i18n="pdn.impact2">Random Forest classifier performance</div></div>
+          <div><div class="r-value">56</div><div class="r-label" data-i18n="pdn.impact3">Automated pytest tests</div></div>
         </div>
       </div>
-      <div class="side-card reveal reveal-d1">
-        <h4>Stack</h4>
+      <div class="side-card hud reveal reveal-d1">
+        <h4 data-i18n="pd.stack">Stack</h4>
         <div class="chip-list">
           <span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">pandas</span>
           <span class="chip">FastAPI</span><span class="chip">Streamlit</span><span class="chip">pytest</span>
         </div>
       </div>
-      <div class="side-card reveal reveal-d2">
-        <h4>Code</h4>
-        <p style="font-size:0.9rem; color:var(--text-secondary); margin:0 0 12px;">Repo link coming soon — see the GitHub profile for what's public today.</p>
-        <a class="btn btn-outline" style="width:100%; justify-content:center;" href="https://github.com/Cheikhnag05" target="_blank" rel="noopener">View GitHub profile</a>
+      <div class="side-card hud reveal reveal-d2">
+        <h4 data-i18n="pd.code">Code</h4>
+        <p class="mono" style="font-size:0.85rem; color:var(--text-mute); margin:0 0 12px;" data-i18n="pd.code_soon">Repo link coming soon — see the GitHub profile for what's public today.</p>
+        <a class="btn btn-outline" style="width:100%; justify-content:center;" href="https://github.com/Cheikhnag05" target="_blank" rel="noopener" data-i18n="pd.viewgithub">View GitHub profile</a>
       </div>
     </aside>
   </div>
 
   <div class="wrap">
     <div class="project-nav">
-      <a href="../projects.html">← All projects</a>
-      <a href="aviation-ops-analysis.html">Aviation Ops Analysis →</a>
+      <a href="../projects.html">← <span data-i18n="pdn.nav_all">All projects</span></a>
+      <a href="aviation-ops-analysis.html"><span data-i18n="pdn.nav_next">Aviation Ops Analysis</span> →</a>
     </div>
   </div>
 </section>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <p>© <span id="year"></span> Cheikhna Gueye. Built with plain HTML/CSS, hosted on GitHub Pages.</p>
+    <p>© <span id="year"></span> Cheikhna Gueye. <span data-i18n="footer.tagline">Built with plain HTML/CSS, hosted on GitHub Pages.</span></p>
     <ul class="footer-links">
-      <li><a href="https://github.com/Cheikhnag05" target="_blank" rel="noopener">GitHub</a></li>
-      <li><a href="https://linkedin.com/in/cheikhnagueye" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="../contact.html">Contact</a></li>
+      <li><a href="https://github.com/Cheikhnag05" target="_blank" rel="noopener" data-i18n="footer.github">GitHub</a></li>
+      <li><a href="https://linkedin.com/in/cheikhnagueye" target="_blank" rel="noopener" data-i18n="footer.linkedin">LinkedIn</a></li>
+      <li><a href="../contact.html" data-i18n="footer.contact">Contact</a></li>
     </ul>
   </div>
 </footer>
 
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="../js/i18n.js"></script>
 <script src="../js/main.js"></script>
 </body>
 </html>

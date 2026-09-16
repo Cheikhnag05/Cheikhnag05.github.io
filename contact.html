@@ -4,26 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contact — Cheikhna Gueye</title>
-<meta name="description" content="Get in touch with Cheikhna Gueye, Data Analyst — email, LinkedIn and GitHub.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1b33'/%3E%3Ctext x='16' y='22' font-size='15' font-family='system-ui' font-weight='700' fill='%23fff' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Get in touch with Cheikhna Gueye, Data Analyst — email, LinkedIn and GitHub. Open to opportunities worldwide.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305070d'/%3E%3Ctext x='16' y='22' font-size='15' font-family='monospace' font-weight='700' fill='%2335e7ff' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="contact">
+
+<canvas id="net-canvas"></canvas>
+<div class="grid-overlay"></div>
+<div class="cursor-glow"></div>
+<div class="scroll-progress"></div>
 
 <header class="site-header">
   <nav class="nav">
     <a href="index.html" class="brand"><span class="brand-mark">CG</span> Cheikhna Gueye</a>
     <ul class="nav-links">
-      <li><a href="index.html" data-page="home">Home</a></li>
-      <li><a href="experience.html" data-page="experience">Experience</a></li>
-      <li><a href="projects.html" data-page="projects">Projects</a></li>
-      <li><a href="education.html" data-page="education">Education</a></li>
-      <li><a href="contact.html" data-page="contact">Contact</a></li>
+      <li><a href="index.html" data-page="home" data-i18n="nav.home">Home</a></li>
+      <li><a href="experience.html" data-page="experience" data-i18n="nav.experience">Experience</a></li>
+      <li><a href="projects.html" data-page="projects" data-i18n="nav.projects">Projects</a></li>
+      <li><a href="education.html" data-page="education" data-i18n="nav.education">Education</a></li>
+      <li><a href="contact.html" data-page="contact" data-i18n="nav.contact">Contact</a></li>
     </ul>
     <div class="nav-icons">
+      <div class="lang-toggle"><button data-lang="en">EN</button><button data-lang="fr">FR</button></div>
       <a class="icon-btn hide-mobile" href="https://github.com/Cheikhnag05" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.5 0 12.3c0 5.44 3.44 10.05 8.2 11.68.6.11.82-.27.82-.6 0-.29-.01-1.06-.02-2.08-3.34.75-4.04-1.64-4.04-1.64-.55-1.43-1.34-1.82-1.34-1.82-1.09-.77.08-.75.08-.75 1.2.09 1.84 1.26 1.84 1.26 1.07 1.87 2.8 1.33 3.49 1.02.11-.79.42-1.33.76-1.64-2.67-.31-5.47-1.37-5.47-6.1 0-1.35.47-2.45 1.24-3.31-.12-.31-.54-1.57.12-3.28 0 0 1.01-.33 3.3 1.27a11.2 11.2 0 0 1 6.02 0c2.29-1.6 3.3-1.27 3.3-1.27.66 1.71.24 2.97.12 3.28.77.86 1.24 1.96 1.24 3.31 0 4.74-2.81 5.78-5.49 6.09.43.38.81 1.13.81 2.28 0 1.65-.02 2.98-.02 3.38 0 .33.22.72.83.6C20.57 22.34 24 17.74 24 12.3 24 5.5 18.63 0 12 0Z"/></svg>
       </a>
@@ -38,36 +44,35 @@
 </header>
 
 <section class="project-hero">
-  <div class="hero-blobs"><span class="blob blob-1"></span><span class="blob blob-2"></span></div>
   <div class="wrap">
-    <p class="eyebrow-pill"><span class="dot"></span> Let's talk</p>
-    <h1 class="reveal">Contact</h1>
-    <p class="org-line reveal reveal-d1">New York, NY · Open to on-site, hybrid, remote &amp; telecommute (incl. Albany, NY with periodic travel)</p>
+    <p class="eyebrow-pill"><span class="dot"></span> <span data-i18n="contact.eyebrow">Let's talk</span></p>
+    <h1 class="reveal" data-i18n="contact.h1">Contact</h1>
+    <p class="org-line reveal reveal-d1" data-i18n="contact.org_line">Open to remote, hybrid &amp; on-site roles worldwide — happy to work across time zones.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
     <div class="contact-grid">
-      <div class="contact-card reveal">
+      <div class="contact-card hud reveal">
         <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></div>
-        <h4>Email</h4>
+        <h4 data-i18n="contact.email">Email</h4>
         <a class="value" href="mailto:cheikhnag05@gmail.com">cheikhnag05@gmail.com</a>
       </div>
-      <div class="contact-card reveal reveal-d1">
+      <div class="contact-card hud reveal reveal-d1">
         <div class="c-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.86 0-2.14 1.45-2.14 2.94v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></div>
-        <h4>LinkedIn</h4>
+        <h4 data-i18n="contact.linkedin">LinkedIn</h4>
         <a class="value" href="https://linkedin.com/in/cheikhnagueye" target="_blank" rel="noopener">linkedin.com/in/cheikhnagueye</a>
       </div>
-      <div class="contact-card reveal reveal-d2">
+      <div class="contact-card hud reveal reveal-d2">
         <div class="c-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.5 0 12.3c0 5.44 3.44 10.05 8.2 11.68.6.11.82-.27.82-.6 0-.29-.01-1.06-.02-2.08-3.34.75-4.04-1.64-4.04-1.64-.55-1.43-1.34-1.82-1.34-1.82-1.09-.77.08-.75.08-.75 1.2.09 1.84 1.26 1.84 1.26 1.07 1.87 2.8 1.33 3.49 1.02.11-.79.42-1.33.76-1.64-2.67-.31-5.47-1.37-5.47-6.1 0-1.35.47-2.45 1.24-3.31-.12-.31-.54-1.57.12-3.28 0 0 1.01-.33 3.3 1.27a11.2 11.2 0 0 1 6.02 0c2.29-1.6 3.3-1.27 3.3-1.27.66 1.71.24 2.97.12 3.28.77.86 1.24 1.96 1.24 3.31 0 4.74-2.81 5.78-5.49 6.09.43.38.81 1.13.81 2.28 0 1.65-.02 2.98-.02 3.38 0 .33.22.72.83.6C20.57 22.34 24 17.74 24 12.3 24 5.5 18.63 0 12 0Z"/></svg></div>
-        <h4>GitHub</h4>
+        <h4 data-i18n="contact.github">GitHub</h4>
         <a class="value" href="https://github.com/Cheikhnag05" target="_blank" rel="noopener">github.com/Cheikhnag05</a>
       </div>
     </div>
 
     <div class="section-foot" style="text-align:center;">
-      <a class="btn btn-primary" href="assets/Cheikhna_Gueye_Resume.pdf" target="_blank" rel="noopener">Download Résumé (PDF)</a>
+      <a class="btn btn-primary" href="assets/Cheikhna_Gueye_Resume.pdf" target="_blank" rel="noopener" data-i18n="contact.download">Download Résumé (PDF)</a>
     </div>
   </div>
 </section>
@@ -75,16 +80,16 @@
 <section class="alt">
   <div class="wrap">
     <div class="info-grid">
-      <div class="info-card reveal">
-        <h4>Work authorization</h4>
-        <div class="kv"><span class="k">Status</span><span class="v">🇺🇸 US Citizen / Green Card</span></div>
-        <div class="kv"><span class="k">Sponsorship</span><span class="v">Not required</span></div>
-        <div class="kv"><span class="k">Location</span><span class="v">New York, NY</span></div>
+      <div class="info-card hud reveal">
+        <h4 data-i18n="contact.auth.title">Work authorization</h4>
+        <div class="kv"><span class="k" data-i18n="contact.auth.status_k">Status</span><span class="v" data-i18n="contact.auth.status_v">🌐 US-authorized to work</span></div>
+        <div class="kv"><span class="k" data-i18n="contact.auth.sponsor_k">Sponsorship</span><span class="v" data-i18n="contact.auth.sponsor_v">Not required</span></div>
+        <div class="kv"><span class="k" data-i18n="contact.auth.location_k">Location</span><span class="v" data-i18n="contact.auth.location_v">Open worldwide</span></div>
       </div>
-      <div class="info-card reveal reveal-d1">
-        <h4>Availability</h4>
-        <div class="kv"><span class="k">Arrangement</span><span class="v">On-site, hybrid, remote, telecommute</span></div>
-        <div class="kv"><span class="k">Travel</span><span class="v">Open, incl. Albany, NY periodic travel</span></div>
+      <div class="info-card hud reveal reveal-d1">
+        <h4 data-i18n="contact.avail.title">Availability</h4>
+        <div class="kv"><span class="k" data-i18n="contact.avail.arrangement_k">Arrangement</span><span class="v" data-i18n="contact.avail.arrangement_v">On-site, hybrid, remote, telecommute</span></div>
+        <div class="kv"><span class="k" data-i18n="contact.avail.travel_k">Travel</span><span class="v" data-i18n="contact.avail.travel_v">Open to travel &amp; relocation</span></div>
       </div>
     </div>
   </div>
@@ -92,16 +97,17 @@
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <p>© <span id="year"></span> Cheikhna Gueye. Built with plain HTML/CSS, hosted on GitHub Pages.</p>
+    <p>© <span id="year"></span> Cheikhna Gueye. <span data-i18n="footer.tagline">Built with plain HTML/CSS, hosted on GitHub Pages.</span></p>
     <ul class="footer-links">
-      <li><a href="https://github.com/Cheikhnag05" target="_blank" rel="noopener">GitHub</a></li>
-      <li><a href="https://linkedin.com/in/cheikhnagueye" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="contact.html">Contact</a></li>
+      <li><a href="https://github.com/Cheikhnag05" target="_blank" rel="noopener" data-i18n="footer.github">GitHub</a></li>
+      <li><a href="https://linkedin.com/in/cheikhnagueye" target="_blank" rel="noopener" data-i18n="footer.linkedin">LinkedIn</a></li>
+      <li><a href="contact.html" data-i18n="footer.contact">Contact</a></li>
     </ul>
   </div>
 </footer>
 
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="js/i18n.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

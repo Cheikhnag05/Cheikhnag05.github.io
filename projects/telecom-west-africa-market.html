@@ -5,25 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Telecom West Africa Market — Cheikhna Gueye</title>
 <meta name="description" content="Independent market research modeling the 2026 telecom market across Senegal, Côte d'Ivoire and Mali.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1b33'/%3E%3Ctext x='16' y='22' font-size='15' font-family='system-ui' font-weight='700' fill='%23fff' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305070d'/%3E%3Ctext x='16' y='22' font-size='15' font-family='monospace' font-weight='700' fill='%2335e7ff' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 </head>
 <body data-page="projects">
+
+<canvas id="net-canvas"></canvas>
+<div class="grid-overlay"></div>
+<div class="cursor-glow"></div>
+<div class="scroll-progress"></div>
 
 <header class="site-header">
   <nav class="nav">
     <a href="../index.html" class="brand"><span class="brand-mark">CG</span> Cheikhna Gueye</a>
     <ul class="nav-links">
-      <li><a href="../index.html" data-page="home">Home</a></li>
-      <li><a href="../experience.html" data-page="experience">Experience</a></li>
-      <li><a href="../projects.html" data-page="projects">Projects</a></li>
-      <li><a href="../education.html" data-page="education">Education</a></li>
-      <li><a href="../contact.html" data-page="contact">Contact</a></li>
+      <li><a href="../index.html" data-page="home" data-i18n="nav.home">Home</a></li>
+      <li><a href="../experience.html" data-page="experience" data-i18n="nav.experience">Experience</a></li>
+      <li><a href="../projects.html" data-page="projects" data-i18n="nav.projects">Projects</a></li>
+      <li><a href="../education.html" data-page="education" data-i18n="nav.education">Education</a></li>
+      <li><a href="../contact.html" data-page="contact" data-i18n="nav.contact">Contact</a></li>
     </ul>
     <div class="nav-icons">
+      <div class="lang-toggle"><button data-lang="en">EN</button><button data-lang="fr">FR</button></div>
       <a class="icon-btn hide-mobile" href="https://github.com/Cheikhnag05" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.5 0 12.3c0 5.44 3.44 10.05 8.2 11.68.6.11.82-.27.82-.6 0-.29-.01-1.06-.02-2.08-3.34.75-4.04-1.64-4.04-1.64-.55-1.43-1.34-1.82-1.34-1.82-1.09-.77.08-.75.08-.75 1.2.09 1.84 1.26 1.84 1.26 1.07 1.87 2.8 1.33 3.49 1.02.11-.79.42-1.33.76-1.64-2.67-.31-5.47-1.37-5.47-6.1 0-1.35.47-2.45 1.24-3.31-.12-.31-.54-1.57.12-3.28 0 0 1.01-.33 3.3 1.27a11.2 11.2 0 0 1 6.02 0c2.29-1.6 3.3-1.27 3.3-1.27.66 1.71.24 2.97.12 3.28.77.86 1.24 1.96 1.24 3.31 0 4.74-2.81 5.78-5.49 6.09.43.38.81 1.13.81 2.28 0 1.65-.02 2.98-.02 3.38 0 .33.22.72.83.6C20.57 22.34 24 17.74 24 12.3 24 5.5 18.63 0 12 0Z"/></svg>
       </a>
@@ -38,22 +44,21 @@
 </header>
 
 <section class="project-hero">
-  <div class="hero-blobs"><span class="blob blob-1"></span><span class="blob blob-2"></span></div>
   <div class="wrap">
-    <p class="breadcrumb reveal"><a href="../projects.html">Projects</a> / Telecom West Africa Market</p>
-    <h1 class="reveal reveal-d1">Telecom West Africa Market</h1>
-    <p class="org-line reveal reveal-d1">Independent research — Telecom · Senegal, Côte d'Ivoire &amp; Mali</p>
+    <p class="breadcrumb reveal"><a href="../projects.html" data-i18n="nav.projects">Projects</a> / <span data-i18n="pdm.breadcrumb">Telecom West Africa Market</span></p>
+    <h1 class="reveal reveal-d1" data-i18n="pdm.h1">Telecom West Africa Market</h1>
+    <p class="org-line reveal reveal-d1" data-i18n="pdm.org_line">Independent research — Telecom · Senegal, Côte d'Ivoire &amp; Mali</p>
     <div class="tag-row reveal reveal-d2">
-      <span class="tag" style="background:rgba(255,255,255,.1); color:#fff; border-color:rgba(255,255,255,.22);">Python</span>
-      <span class="tag" style="background:rgba(255,255,255,.1); color:#fff; border-color:rgba(255,255,255,.22);">SQL</span>
-      <span class="tag" style="background:rgba(255,255,255,.1); color:#fff; border-color:rgba(255,255,255,.22);">BigQuery</span>
-      <span class="tag" style="background:rgba(255,255,255,.1); color:#fff; border-color:rgba(255,255,255,.22);">Looker</span>
-      <span class="tag" style="background:rgba(255,255,255,.1); color:#fff; border-color:rgba(255,255,255,.22);">scikit-learn</span>
+      <span class="tag">Python</span>
+      <span class="tag">SQL</span>
+      <span class="tag">BigQuery</span>
+      <span class="tag">Looker</span>
+      <span class="tag">scikit-learn</span>
     </div>
     <div class="hero-stat-row reveal reveal-d3">
-      <div class="hero-stat-pill"><div class="v">3</div><div class="l">Countries covered</div></div>
-      <div class="hero-stat-pill"><div class="v">9</div><div class="l">Operators analyzed</div></div>
-      <div class="hero-stat-pill"><div class="v">$813.6M</div><div class="l">Est. 2026 market revenue</div></div>
+      <div class="hero-stat-pill hud"><div class="v" data-i18n="pdm.stat1.v">3</div><div class="l" data-i18n="pdm.stat1.l">Countries covered</div></div>
+      <div class="hero-stat-pill hud"><div class="v" data-i18n="pdm.stat2.v">9</div><div class="l" data-i18n="pdm.stat2.l">Operators analyzed</div></div>
+      <div class="hero-stat-pill hud"><div class="v" data-i18n="pdm.stat3.v">$813.6M</div><div class="l" data-i18n="pdm.stat3.l">Est. 2026 market revenue</div></div>
     </div>
   </div>
 </section>
@@ -61,98 +66,100 @@
 <section>
   <div class="wrap detail-grid">
     <div class="prose">
-      <h2>The problem</h2>
-      <p>West Africa's telecom sector spans multiple national regulators, currencies and operators, with no single consolidated view of how the market breaks down operator-by-operator, country-by-country. Understanding the shape of that market — who the players are and roughly what the market is worth — meant building the dataset from the ground up.</p>
+      <h2 data-i18n="pdm.h2_problem">The problem</h2>
+      <p data-i18n="pdm.p_problem">West Africa's telecom sector spans multiple national regulators, currencies and operators, with no single consolidated view of how the market breaks down operator-by-operator, country-by-country. Understanding the shape of that market — who the players are and roughly what the market is worth — meant building the dataset from the ground up.</p>
 
-      <div class="visual-panel reveal">
+      <div class="visual-panel hud reveal">
+        <div class="corner tl"></div><div class="corner br"></div>
         <div class="vp-head">
-          <h3>Scope of the analysis</h3>
-          <span class="vp-sub">From countries down to a modeled revenue estimate</span>
+          <h3 data-i18n="pdm.scope.title">Scope of the analysis</h3>
+          <span class="vp-sub" data-i18n="pdm.scope.sub">From countries down to a modeled revenue estimate</span>
         </div>
         <div class="funnel">
           <div class="funnel-row">
-            <div class="fl-label">Countries</div>
-            <div class="funnel-bar-track"><div class="funnel-bar" data-grow-width="30%" style="width:0">Senegal · Côte d'Ivoire · Mali</div></div>
+            <div class="fl-label" data-i18n="pdm.scope.row1">Countries</div>
+            <div class="funnel-bar-track"><div class="funnel-bar" data-grow-width="30%" style="width:0" data-i18n="pdm.scope.row1v">Senegal · Côte d'Ivoire · Mali</div></div>
             <div class="fl-value">3</div>
           </div>
           <div class="funnel-row">
-            <div class="fl-label">Operators</div>
-            <div class="funnel-bar-track"><div class="funnel-bar" data-grow-width="50%" style="width:0">Across all 3 markets</div></div>
+            <div class="fl-label" data-i18n="pdm.scope.row2">Operators</div>
+            <div class="funnel-bar-track"><div class="funnel-bar" data-grow-width="50%" style="width:0" data-i18n="pdm.scope.row2v">Across all 3 markets</div></div>
             <div class="fl-value">9</div>
           </div>
           <div class="funnel-row">
-            <div class="fl-label">KPI records</div>
-            <div class="funnel-bar-track"><div class="funnel-bar" data-grow-width="78%" style="width:0">Monthly operator-country level</div></div>
+            <div class="fl-label" data-i18n="pdm.scope.row3">KPI records</div>
+            <div class="funnel-bar-track"><div class="funnel-bar" data-grow-width="78%" style="width:0" data-i18n="pdm.scope.row3v">Monthly operator-country level</div></div>
             <div class="fl-value">540</div>
           </div>
           <div class="funnel-row">
-            <div class="fl-label">Market modeled</div>
-            <div class="funnel-bar-track"><div class="funnel-bar" data-grow-width="100%" style="width:0">Estimated 2026 revenue</div></div>
+            <div class="fl-label" data-i18n="pdm.scope.row4">Market modeled</div>
+            <div class="funnel-bar-track"><div class="funnel-bar" data-grow-width="100%" style="width:0" data-i18n="pdm.scope.row4v">Estimated 2026 revenue</div></div>
             <div class="fl-value">$813.6M</div>
           </div>
         </div>
         <div class="honesty-note">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-          Bar lengths here represent relative scale, not a shared unit across rows — each row's number is the real figure from the analysis.
+          <span data-i18n="pdm.scope.note">Bar lengths here represent relative scale, not a shared unit across rows — each row's number is the real figure from the analysis.</span>
         </div>
       </div>
 
-      <h2>The approach</h2>
+      <h2 data-i18n="pdm.h2_approach">The approach</h2>
       <ul>
-        <li>Scoped the analysis to <b>3 countries — Senegal, Côte d'Ivoire and Mali</b> — covering <b>9 telecom operators</b>.</li>
-        <li>Assembled <b>540 monthly operator-country KPI records</b> using Python and SQL, staged in BigQuery.</li>
-        <li>Applied scikit-learn to model market dynamics, arriving at an estimated <b>$813.6M USD 2026 market revenue</b> figure across the three markets.</li>
-        <li>Built out Looker views to make the operator-country breakdown explorable rather than static.</li>
+        <li data-i18n="pdm.li1">Scoped the analysis to <b>3 countries — Senegal, Côte d'Ivoire and Mali</b> — covering <b>9 telecom operators</b>.</li>
+        <li data-i18n="pdm.li2">Assembled <b>540 monthly operator-country KPI records</b> using Python and SQL, staged in BigQuery.</li>
+        <li data-i18n="pdm.li3">Applied scikit-learn to model market dynamics, arriving at an estimated <b>$813.6M USD 2026 market revenue</b> figure across the three markets.</li>
+        <li data-i18n="pdm.li4">Built out Looker views to make the operator-country breakdown explorable rather than static.</li>
       </ul>
 
-      <h2>Why it matters</h2>
-      <p>This started as a personal deep-dive into a market Cheikhna knows firsthand from working in Senegalese telecom, and it doubles as a demonstration of taking a market analysis from raw assumptions to a structured, model-backed estimate end-to-end — sourcing, cleaning, modeling and presenting.</p>
+      <h2 data-i18n="pdm.h2_why">Why it matters</h2>
+      <p data-i18n="pdm.p_why">This started as a personal deep-dive into a market Cheikhna knows firsthand from working in Senegalese telecom, and it doubles as a demonstration of taking a market analysis from raw assumptions to a structured, model-backed estimate end-to-end — sourcing, cleaning, modeling and presenting.</p>
     </div>
 
     <aside>
-      <div class="side-card reveal">
-        <h4>Scope</h4>
+      <div class="side-card hud reveal">
+        <h4 data-i18n="pdm.scope_side">Scope</h4>
         <div class="result-list">
-          <div><div class="r-value">3</div><div class="r-label">Countries: Senegal, Côte d'Ivoire, Mali</div></div>
-          <div><div class="r-value">9</div><div class="r-label">Telecom operators analyzed</div></div>
-          <div><div class="r-value">540</div><div class="r-label">Monthly operator-country KPI records</div></div>
-          <div><div class="r-value">$813.6M</div><div class="r-label">Estimated 2026 market revenue (USD)</div></div>
+          <div><div class="r-value">3</div><div class="r-label" data-i18n="pdm.side1">Countries: Senegal, Côte d'Ivoire, Mali</div></div>
+          <div><div class="r-value">9</div><div class="r-label" data-i18n="pdm.side2">Telecom operators analyzed</div></div>
+          <div><div class="r-value">540</div><div class="r-label" data-i18n="pdm.side3">Monthly operator-country KPI records</div></div>
+          <div><div class="r-value">$813.6M</div><div class="r-label" data-i18n="pdm.side4">Estimated 2026 market revenue (USD)</div></div>
         </div>
       </div>
-      <div class="side-card reveal reveal-d1">
-        <h4>Stack</h4>
+      <div class="side-card hud reveal reveal-d1">
+        <h4 data-i18n="pd.stack">Stack</h4>
         <div class="chip-list">
           <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">BigQuery</span><span class="chip">Looker</span><span class="chip">scikit-learn</span>
         </div>
       </div>
-      <div class="side-card reveal reveal-d2">
-        <h4>Code</h4>
-        <p style="font-size:0.9rem; color:var(--text-secondary); margin:0 0 12px;">Repo link coming soon — see the GitHub profile for what's public today.</p>
-        <a class="btn btn-outline" style="width:100%; justify-content:center;" href="https://github.com/Cheikhnag05" target="_blank" rel="noopener">View GitHub profile</a>
+      <div class="side-card hud reveal reveal-d2">
+        <h4 data-i18n="pd.code">Code</h4>
+        <p class="mono" style="font-size:0.85rem; color:var(--text-mute); margin:0 0 12px;" data-i18n="pd.code_soon">Repo link coming soon — see the GitHub profile for what's public today.</p>
+        <a class="btn btn-outline" style="width:100%; justify-content:center;" href="https://github.com/Cheikhnag05" target="_blank" rel="noopener" data-i18n="pd.viewgithub">View GitHub profile</a>
       </div>
     </aside>
   </div>
 
   <div class="wrap">
     <div class="project-nav">
-      <a href="aviation-ops-analysis.html">← Aviation Ops Analysis</a>
-      <a href="telecom-kpi-dashboard.html">Telecom KPI Dashboard →</a>
+      <a href="aviation-ops-analysis.html">← <span data-i18n="pdm.nav_prev">Aviation Ops Analysis</span></a>
+      <a href="telecom-kpi-dashboard.html"><span data-i18n="pdm.nav_next">Telecom KPI Dashboard</span> →</a>
     </div>
   </div>
 </section>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <p>© <span id="year"></span> Cheikhna Gueye. Built with plain HTML/CSS, hosted on GitHub Pages.</p>
+    <p>© <span id="year"></span> Cheikhna Gueye. <span data-i18n="footer.tagline">Built with plain HTML/CSS, hosted on GitHub Pages.</span></p>
     <ul class="footer-links">
-      <li><a href="https://github.com/Cheikhnag05" target="_blank" rel="noopener">GitHub</a></li>
-      <li><a href="https://linkedin.com/in/cheikhnagueye" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="../contact.html">Contact</a></li>
+      <li><a href="https://github.com/Cheikhnag05" target="_blank" rel="noopener" data-i18n="footer.github">GitHub</a></li>
+      <li><a href="https://linkedin.com/in/cheikhnagueye" target="_blank" rel="noopener" data-i18n="footer.linkedin">LinkedIn</a></li>
+      <li><a href="../contact.html" data-i18n="footer.contact">Contact</a></li>
     </ul>
   </div>
 </footer>
 
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="../js/i18n.js"></script>
 <script src="../js/main.js"></script>
 </body>
 </html>
