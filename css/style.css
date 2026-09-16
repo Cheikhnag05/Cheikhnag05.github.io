@@ -15,7 +15,7 @@
   --border-strong: rgba(148, 179, 255, 0.32);
   --text: #eef1fb;
   --text-dim: #9aa4c4;
-  --text-mute: #6b7394;
+  --text-mute: #8b93b8;
   --cyan: #35e7ff;
   --cyan-dim: #1aa9c4;
   --violet: #9d6bff;
@@ -31,8 +31,49 @@
   --notch: 14px;
   --max-width: 1180px;
   --shadow-glow: 0 0 0 1px var(--border), 0 20px 50px -20px rgba(53,231,255,0.12), 0 4px 20px -8px rgba(0,0,0,0.5);
+  --net-opacity: 0.32;
+  --grid-opacity: 0.05;
   font-size: 16px;
+  color-scheme: dark;
 }
+
+/* ---------- Light theme ---------- */
+:root[data-theme="light"] {
+  --bg: #f5f7fc;
+  --bg-1: #eef1f9;
+  --bg-2: #e7ebf6;
+  --panel: rgba(15,23,55,0.035);
+  --panel-solid: #ffffff;
+  --border: rgba(60,80,160,0.14);
+  --border-strong: rgba(60,80,160,0.28);
+  --text: #101427;
+  --text-dim: #454d6e;
+  --text-mute: #5b6288;
+  --cyan: #00778f;
+  --cyan-dim: #0aa0c4;
+  --violet: #6a3fd6;
+  --violet-dim: #5731b0;
+  --amber: #9a5c0a;
+  --good: #147a4c;
+  --shadow-glow: 0 0 0 1px var(--border), 0 20px 50px -20px rgba(0,60,120,0.1), 0 4px 20px -8px rgba(20,30,60,0.08);
+  --net-opacity: 0.14;
+  --grid-opacity: 0.05;
+  color-scheme: light;
+}
+:root[data-theme="light"] .brand-mark,
+:root[data-theme="light"] .btn-primary,
+:root[data-theme="light"] .lang-toggle button.active,
+:root[data-theme="light"] .theme-toggle button.active,
+:root[data-theme="light"] .contact-card .c-icon,
+:root[data-theme="light"] .flow-node .fn-icon,
+:root[data-theme="light"] .funnel-bar { color: #fbfcff; }
+:root[data-theme="light"] .hero-stat-pill .v,
+:root[data-theme="light"] .trust-item .t-value { -webkit-text-fill-color: transparent; }
+:root[data-theme="light"] ::selection { color: #101427; }
+:root[data-theme="light"] .nav { background: rgba(255,255,255,0.78); }
+:root[data-theme="light"] .site-header.open .nav { background: rgba(255,255,255,0.94); }
+:root[data-theme="light"] .float-chip { background: rgba(255,255,255,0.9); }
+:root[data-theme="light"] #net-canvas { mix-blend-mode: multiply; }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -60,13 +101,13 @@ a:hover { text-decoration: underline; }
 
 /* ---------- Fixed backdrop layers ---------- */
 
-#net-canvas { position: fixed; inset: 0; z-index: -2; opacity: 0.55; pointer-events: none; }
+#net-canvas { position: fixed; inset: 0; z-index: -2; opacity: var(--net-opacity); pointer-events: none; transition: opacity .3s ease; }
 
 .grid-overlay {
   position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background-image:
-    linear-gradient(rgba(148,179,255,0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148,179,255,0.05) 1px, transparent 1px);
+    linear-gradient(rgba(148,179,255,var(--grid-opacity)) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148,179,255,var(--grid-opacity)) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,0,0,0.9), transparent 70%);
 }
@@ -153,9 +194,11 @@ a:hover { text-decoration: underline; }
 .icon-btn:hover { color: var(--cyan); border-color: var(--cyan); text-decoration: none; }
 .icon-btn svg { width: 15px; height: 15px; }
 
-.lang-toggle { display: flex; align-items: center; background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 999px; padding: 3px; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; }
-.lang-toggle button { background: none; border: none; color: var(--text-mute); padding: 5px 10px; border-radius: 999px; cursor: pointer; letter-spacing: 0.5px; }
-.lang-toggle button.active { background: var(--gradient-signal); color: #06070d; }
+.lang-toggle, .theme-toggle { display: flex; align-items: center; background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 999px; padding: 3px; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; }
+.lang-toggle button, .theme-toggle button { background: none; border: none; color: var(--text-mute); padding: 5px 10px; border-radius: 999px; cursor: pointer; letter-spacing: 0.5px; font-family: inherit; display: flex; align-items: center; }
+.lang-toggle button.active, .theme-toggle button.active { background: var(--gradient-signal); color: #06070d; }
+.theme-toggle button svg { width: 14px; height: 14px; }
+:root[data-theme="light"] .theme-toggle, :root[data-theme="light"] .lang-toggle { background: rgba(15,23,55,0.05); }
 
 .nav-toggle { display: none; background: none; border: 1px solid var(--border); border-radius: 50%; color: var(--text); width: 36px; height: 36px; align-items: center; justify-content: center; }
 
@@ -396,6 +439,21 @@ section.alt { background: linear-gradient(180deg, transparent, rgba(157,107,255,
 
 .honesty-note { display: flex; gap: 10px; align-items: flex-start; background: rgba(255,255,255,0.02); border: 1px dashed var(--border); padding: 13px 15px; font-size: 0.8rem; color: var(--text-mute); margin-top: 6px; font-family: var(--font-mono); }
 .honesty-note svg { width: 14px; height: 14px; flex-shrink: 0; margin-top: 2px; color: var(--cyan); }
+
+/* ---------- Methodology / code proof blocks ---------- */
+
+.code-block { background: #060810; border: 1px solid var(--border); padding: 18px 20px; overflow-x: auto; margin: 18px 0; }
+:root[data-theme="light"] .code-block { background: #0e1220; }
+.code-block pre { margin: 0; font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.6; color: #d7e4ff; white-space: pre; overflow-x: auto; }
+.code-block .c-file { display: block; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-mute); margin-bottom: 10px; letter-spacing: 0.4px; }
+
+.demo-badge { display: inline-flex; align-items: center; gap: 7px; background: rgba(255,180,84,0.1); border: 1px solid rgba(255,180,84,0.35); color: var(--amber); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.4px; padding: 5px 12px; margin: 0 0 16px; clip-path: polygon(8px 0, 100% 0, 100% 100%, 0 100%, 0 8px); }
+.demo-badge svg { width: 13px; height: 13px; }
+
+.proof-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
+.chart-figure { margin: 18px 0; }
+.chart-figure img { border: 1px solid var(--border); background: #fff; }
+.chart-figure figcaption { font-size: 0.78rem; color: var(--text-mute); font-family: var(--font-mono); margin-top: 8px; }
 
 /* ---------- Footer ---------- */
 

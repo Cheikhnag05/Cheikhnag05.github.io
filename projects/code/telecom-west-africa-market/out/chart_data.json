@@ -1,0 +1,13 @@
+{
+  "labels": [
+    "Cote d'Ivoire",
+    "Senegal",
+    "Mali"
+  ],
+  "values_millions_usd": [
+    897.0,
+    518.8,
+    424.0
+  ],
+  "total_millions_usd": 1839.8
+}
