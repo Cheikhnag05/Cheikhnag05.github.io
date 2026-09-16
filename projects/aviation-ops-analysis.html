@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aviation Ops Analysis — Cheikhna Gueye</title>
 <meta name="description" content="SQL and Looker Studio analysis of 2M+ aviation operations records at Turkish Airlines.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b2a4a'/%3E%3Ctext x='16' y='22' font-size='15' font-family='system-ui' font-weight='700' fill='%23fff' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1b33'/%3E%3Ctext x='16' y='22' font-size='15' font-family='system-ui' font-weight='700' fill='%23fff' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 </head>
 <body data-page="projects">
@@ -35,14 +38,20 @@
 </header>
 
 <section class="project-hero">
+  <div class="hero-blobs"><span class="blob blob-1"></span><span class="blob blob-2"></span></div>
   <div class="wrap">
-    <p class="breadcrumb"><a href="../projects.html">Projects</a> / Aviation Ops Analysis</p>
-    <h1>Aviation Ops Analysis</h1>
-    <p class="org-line">Turkish Airlines · Houston, TX — Aviation · 2023–2025</p>
-    <div class="tag-row">
-      <span class="tag" style="background:rgba(255,255,255,.12); color:#fff; border-color:rgba(255,255,255,.25);">SQL</span>
-      <span class="tag" style="background:rgba(255,255,255,.12); color:#fff; border-color:rgba(255,255,255,.25);">BigQuery</span>
-      <span class="tag" style="background:rgba(255,255,255,.12); color:#fff; border-color:rgba(255,255,255,.25);">Looker Studio</span>
+    <p class="breadcrumb reveal"><a href="../projects.html">Projects</a> / Aviation Ops Analysis</p>
+    <h1 class="reveal reveal-d1">Aviation Ops Analysis</h1>
+    <p class="org-line reveal reveal-d1">Turkish Airlines · Houston, TX — Aviation · 2023–2025</p>
+    <div class="tag-row reveal reveal-d2">
+      <span class="tag" style="background:rgba(255,255,255,.1); color:#fff; border-color:rgba(255,255,255,.22);">SQL</span>
+      <span class="tag" style="background:rgba(255,255,255,.1); color:#fff; border-color:rgba(255,255,255,.22);">BigQuery</span>
+      <span class="tag" style="background:rgba(255,255,255,.1); color:#fff; border-color:rgba(255,255,255,.22);">Looker Studio</span>
+    </div>
+    <div class="hero-stat-row reveal reveal-d3">
+      <div class="hero-stat-pill"><div class="v">2M+</div><div class="l">Records analyzed</div></div>
+      <div class="hero-stat-pill"><div class="v">12</div><div class="l">Critical KPIs defined</div></div>
+      <div class="hero-stat-pill"><div class="v">6</div><div class="l">Dashboards, 3 teams</div></div>
     </div>
   </div>
 </section>
@@ -53,6 +62,44 @@
       <h2>The problem</h2>
       <p>Turkish Airlines' Houston operation tracked on-time performance, aircraft rotation and passenger satisfaction across a demanding aerospace environment, but the underlying data lived across disconnected sources with no shared definition of what mattered. Decisions that should have taken hours were taking days while teams reconciled numbers.</p>
 
+      <div class="visual-panel reveal">
+        <div class="vp-head">
+          <h3>From raw data to shared dashboards</h3>
+          <span class="vp-sub">Sources → warehouse → KPI definition → Looker Studio → teams</span>
+        </div>
+        <div class="flow-diagram">
+          <div class="flow-node">
+            <div class="fn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 10h16M9 6v12"/></svg></div>
+            <div class="fn-title">Ops data sources</div>
+            <div class="fn-sub">On-time · rotation · satisfaction</div>
+          </div>
+          <div class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+          <div class="flow-node">
+            <div class="fn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.66 3.58 3 8 3s8-1.34 8-3V6"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg></div>
+            <div class="fn-title">SQL + BigQuery</div>
+            <div class="fn-sub">Data dictionary &amp; mapping</div>
+          </div>
+          <div class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+          <div class="flow-node">
+            <div class="fn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <div class="fn-title">Stakeholder workshop</div>
+            <div class="fn-sub">12 KPIs agreed</div>
+          </div>
+          <div class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+          <div class="flow-node">
+            <div class="fn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 13h3"/></svg></div>
+            <div class="fn-title">Looker Studio</div>
+            <div class="fn-sub">6 dashboards</div>
+          </div>
+          <div class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+          <div class="flow-node">
+            <div class="fn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-3.5 3.5-6 8-6s8 2.5 8 6"/></svg></div>
+            <div class="fn-title">3 teams</div>
+            <div class="fn-sub">Shared source of truth</div>
+          </div>
+        </div>
+      </div>
+
       <h2>The approach</h2>
       <ul>
         <li>Analyzed <b>2M+ operational records</b> spanning on-time performance, aircraft rotation, and passenger satisfaction.</li>
@@ -62,12 +109,33 @@
         <li>Automated recurring reporting in Python, removing a weekly manual assembly step.</li>
       </ul>
 
+      <div class="visual-panel reveal">
+        <div class="vp-head">
+          <h3>Decision turnaround</h3>
+          <span class="vp-sub">Before vs. after shared KPI dashboards</span>
+        </div>
+        <div class="bar-compare">
+          <div class="bc-row">
+            <div class="bc-label">Before shared dashboards <span class="bc-val">~2 days</span></div>
+            <div class="bc-track"><div class="bc-fill dim" data-grow-width="100%" style="width:0"></div></div>
+          </div>
+          <div class="bc-row">
+            <div class="bc-label">With Looker Studio dashboards <span class="bc-val">A few hours</span></div>
+            <div class="bc-track"><div class="bc-fill" data-grow-width="10%" style="width:0"></div></div>
+          </div>
+        </div>
+        <div class="honesty-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+          "A few hours" is an approximate figure from the original write-up, not a tracked precise number — the bar length is illustrative of the scale of the improvement.
+        </div>
+      </div>
+
       <h2>Results</h2>
       <p>With shared dashboards and agreed-upon KPI definitions in place, decision turnaround on operational questions dropped from roughly two days to a few hours, and recurring reporting freed up about 8 hours a week previously spent assembling numbers by hand.</p>
     </div>
 
     <aside>
-      <div class="side-card">
+      <div class="side-card reveal">
         <h4>Impact</h4>
         <div class="result-list">
           <div><div class="r-value">2M+</div><div class="r-label">Records analyzed</div></div>
@@ -76,13 +144,13 @@
           <div><div class="r-value">2 days → hrs</div><div class="r-label">Decision turnaround</div></div>
         </div>
       </div>
-      <div class="side-card">
+      <div class="side-card reveal reveal-d1">
         <h4>Stack</h4>
         <div class="chip-list">
           <span class="chip">SQL</span><span class="chip">BigQuery</span><span class="chip">Looker Studio</span><span class="chip">Python</span>
         </div>
       </div>
-      <div class="side-card">
+      <div class="side-card reveal reveal-d2">
         <h4>Code</h4>
         <p style="font-size:0.9rem; color:var(--text-secondary); margin:0 0 12px;">This work lived in internal Turkish Airlines systems, so the repo isn't public — happy to walk through the approach directly.</p>
         <a class="btn btn-outline" style="width:100%; justify-content:center;" href="../contact.html">Get in touch</a>
