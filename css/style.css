@@ -369,6 +369,7 @@ section.alt { background: linear-gradient(180deg, transparent, rgba(157,107,255,
 .hero-stat-pill .l { font-size: 0.74rem; color: var(--text-mute); margin-top: 3px; font-family: var(--font-mono); }
 
 .detail-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 44px; align-items: start; }
+.detail-grid > * { min-width: 0; }
 
 .prose h2 { font-size: 1.3rem; color: var(--text); margin: 42px 0 16px; }
 .prose h2:first-child { margin-top: 0; }
