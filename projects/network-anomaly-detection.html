@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Network Anomaly Detection — Cheikhna Gueye</title>
-<meta name="description" content="Random Forest network anomaly detection pipeline with a FastAPI backend and Streamlit dashboard, built for Promobile.">
+<title>Network Telemetry Anomaly Detection — Cheikhna Gueye</title>
+<meta name="description" content="A Random Forest and Streamlit dashboard that find network incidents in hourly cell telemetry, tested on weeks the model never saw.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Network Anomaly Detection — Cheikhna Gueye">
-<meta property="og:description" content="Random Forest network anomaly detection pipeline with a FastAPI backend and Streamlit dashboard, built for Promobile.">
+<meta property="og:title" content="Network Telemetry Anomaly Detection — Cheikhna Gueye">
+<meta property="og:description" content="A Random Forest and Streamlit dashboard that find network incidents in hourly cell telemetry, tested on weeks the model never saw.">
 <meta property="og:image" content="../assets/cheikhna-headshot.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Network Anomaly Detection — Cheikhna Gueye">
-<meta name="twitter:description" content="Random Forest network anomaly detection pipeline with a FastAPI backend and Streamlit dashboard, built for Promobile.">
+<meta name="twitter:title" content="Network Telemetry Anomaly Detection — Cheikhna Gueye">
+<meta name="twitter:description" content="A Random Forest and Streamlit dashboard that find network incidents in hourly cell telemetry, tested on weeks the model never saw.">
 <meta name="twitter:image" content="../assets/cheikhna-headshot.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305070d'/%3E%3Ctext x='16' y='22' font-size='15' font-family='monospace' font-weight='700' fill='%2335e7ff' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,201 +54,58 @@
 
 <section class="project-hero">
   <div class="wrap">
-    <p class="breadcrumb reveal"><a href="../projects.html" data-i18n="nav.projects">Projects</a> / <span data-i18n="pdn.breadcrumb">Network Anomaly Detection</span></p>
-    <h1 class="reveal reveal-d1" data-i18n="pdn.h1">Network Anomaly Detection</h1>
-    <p class="org-line reveal reveal-d1" data-i18n="pdn.org_line">Promobile · Dakar, Senegal — Telecom · 2025–Present</p>
-    <div class="tag-row reveal reveal-d2">
-      <span class="tag">Python</span>
-      <span class="tag">scikit-learn</span>
-      <span class="tag">Random Forest</span>
-      <span class="tag">FastAPI</span>
-      <span class="tag">Streamlit</span>
-      <span class="tag">pytest</span>
-    </div>
-    <div class="hero-stat-row reveal reveal-d3">
-      <div class="hero-stat-pill hud"><div class="v" data-i18n="pdn.stat1.v">30%</div><div class="l" data-i18n="pdn.stat1.l">Faster incident resolution</div></div>
-      <div class="hero-stat-pill hud"><div class="v" data-i18n="pdn.stat2.v">56</div><div class="l" data-i18n="pdn.stat2.l">Automated pytest tests</div></div>
-      <div class="hero-stat-pill hud"><div class="v" data-i18n="pdn.stat3.v">High</div><div class="l" data-i18n="pdn.stat3.l">F1-score on held-out data</div></div>
-    </div>
+    <p class="breadcrumb reveal"><a href="../projects.html" data-i18n="nav.projects">Projects</a> / <span data-i18n="proj.net.title">Network Telemetry Anomaly Detection</span></p>
+    <h1 class="reveal reveal-d1" data-i18n="proj.net.title">Network Telemetry Anomaly Detection</h1>
+    <p class="org-line reveal reveal-d1" data-i18n="proj.net.desc">A Random Forest and Streamlit dashboard that find network incidents in hourly cell telemetry, tested on weeks the model never saw.</p>
+    <div class="tag-row reveal reveal-d2"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">Streamlit</span><span class="tag">Random Forest</span></div>
+    <div class="hero-stat-row reveal reveal-d3"><div class="hero-stat-pill hud"><div class="v" data-i18n="proj.net.stat1v">72 / 74</div><div class="l" data-i18n="proj.net.stat1">Incidents detected</div></div><div class="hero-stat-pill hud"><div class="v" data-i18n="proj.net.stat2v">0.74</div><div class="l" data-i18n="proj.net.stat2">PR-AUC (baseline: 0.07)</div></div><div class="hero-stat-pill hud"><div class="v" data-i18n="proj.net.stat3v">10 / day</div><div class="l" data-i18n="proj.net.stat3">False-alarm hours, 60 cells</div></div></div>
   </div>
 </section>
 
 <section>
   <div class="wrap detail-grid">
     <div class="prose">
-      <h2 data-i18n="pdn.h2_problem">The problem</h2>
-      <p data-i18n="pdn.p_problem">Promobile's network generates a high-volume stream of operational data — well over 8M rows a day once ingestion was fully automated. Buried in that volume were early signals of network anomalies: patterns that, left unnoticed, turned into slower incident resolution and avoidable downtime. Manually triaging that scale of data wasn't sustainable.</p>
-
-      <div class="visual-panel hud reveal">
-        <div class="corner tl"></div><div class="corner br"></div>
-        <div class="vp-head">
-          <h3 data-i18n="pdn.arch.title">System architecture</h3>
-          <span class="vp-sub" data-i18n="pdn.arch.sub">Telemetry → features → model → service → dashboard</span>
-        </div>
-        <div class="flow-diagram">
-          <div class="flow-node">
-            <div class="fn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12M3 21h18"/></svg></div>
-            <div class="fn-title" data-i18n="pdn.arch.n1.title">Network telemetry</div>
-            <div class="fn-sub" data-i18n="pdn.arch.n1.sub">8M+ rows / day</div>
-          </div>
-          <div class="flow-arrow"><span class="pulse"></span></div>
-          <div class="flow-node">
-            <div class="fn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h13"/></svg></div>
-            <div class="fn-title" data-i18n="pdn.arch.n2.title">Feature pipeline</div>
-            <div class="fn-sub" data-i18n="pdn.arch.n2.sub">Python · pandas</div>
-          </div>
-          <div class="flow-arrow"><span class="pulse"></span></div>
-          <div class="flow-node">
-            <div class="fn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="6" r="2.4"/><circle cx="6" cy="16" r="2.4"/><circle cx="18" cy="16" r="2.4"/><path d="M12 8.4V12M8 15l2.3-2M16 15l-2.3-2"/></svg></div>
-            <div class="fn-title" data-i18n="pdn.arch.n3.title">Random Forest</div>
-            <div class="fn-sub" data-i18n="pdn.arch.n3.sub">Anomaly classifier</div>
-          </div>
-          <div class="flow-arrow"><span class="pulse"></span></div>
-          <div class="flow-node">
-            <div class="fn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M8 21h8M12 17v4"/></svg></div>
-            <div class="fn-title" data-i18n="pdn.arch.n4.title">FastAPI service</div>
-            <div class="fn-sub" data-i18n="pdn.arch.n4.sub">Serves predictions</div>
-          </div>
-          <div class="flow-arrow"><span class="pulse"></span></div>
-          <div class="flow-node">
-            <div class="fn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 13h5"/></svg></div>
-            <div class="fn-title" data-i18n="pdn.arch.n5.title">Streamlit dashboard</div>
-            <div class="fn-sub" data-i18n="pdn.arch.n5.sub">Ops team view</div>
-          </div>
-        </div>
-      </div>
-
-      <h2 data-i18n="pdn.h2_approach">The approach</h2>
-      <p data-i18n="pdn.p_approach">I built a Random Forest classifier trained on historical network telemetry to flag anomalous patterns as they emerge, rather than after they've escalated. Around the model, I built out a full applied ML pipeline rather than a notebook that stops at a metric:</p>
+      <div class="demo-badge"><span data-i18n="pd.badge">Personal project · simulated data</span></div>
+      <p data-i18n="proj.net.intro">Incidents build up over hours, while traffic surges and maintenance disturb the same indicators. The task is to flag the first without crying wolf over the second.</p>
+      <h2 data-i18n="pd.how">How it works</h2>
       <ul>
-        <li data-i18n="pdn.li1"><b>Feature pipeline</b> in Python/pandas turning raw network telemetry into model-ready features, with the same data-quality rules used across Promobile's broader reporting.</li>
-        <li data-i18n="pdn.li2"><b>FastAPI backend</b> serving predictions, so the model is a callable service rather than a one-off script.</li>
-        <li data-i18n="pdn.li3"><b>Streamlit dashboard</b> giving the network operations team a live, non-technical view into flagged anomalies.</li>
-        <li data-i18n="pdn.li4"><b>56-test pytest suite</b> covering the pipeline and API, so changes to the model or the data contract don't silently break production.</li>
+        <li data-i18n="proj.net.how1"><b>Validate.</b> Schema, key, range and duplicate checks send bad rows to a reject table with a reason. All 1,425 planted defects are caught.</li>
+        <li data-i18n="proj.net.how2"><b>Build features.</b> 24-hour z-scores, change from the same hour yesterday, and short averages, using past data only.</li>
+        <li data-i18n="proj.net.how3"><b>Check for leakage.</b> Label-derived columns are refused, and so is any single feature that nearly solves the task alone.</li>
+        <li data-i18n="proj.net.how4"><b>Evaluate honestly.</b> Data is split by time with a 48-hour gap, and the alert threshold is never tuned on test data.</li>
       </ul>
-
-      <div class="visual-panel hud reveal">
-        <div class="corner tl"></div><div class="corner br"></div>
-        <div class="vp-head">
-          <h3 data-i18n="pdn.chart1.title">Incident resolution time</h3>
-          <span class="vp-sub" data-i18n="pdn.chart1.sub">Before vs. after the anomaly-detection model</span>
-        </div>
-        <div class="bar-compare">
-          <div class="bc-row">
-            <div class="bc-label"><span data-i18n="pdn.chart1.row1">Before model</span> <span class="bc-val" data-i18n="pdn.chart1.row1v">Baseline</span></div>
-            <div class="bc-track"><div class="bc-fill dim" data-grow-width="100%" style="width:0"></div></div>
-          </div>
-          <div class="bc-row">
-            <div class="bc-label"><span data-i18n="pdn.chart1.row2">With anomaly detection</span> <span class="bc-val" data-i18n="pdn.chart1.row2v">−30%</span></div>
-            <div class="bc-track"><div class="bc-fill" data-grow-width="70%" style="width:0"></div></div>
-          </div>
-        </div>
-        <div class="honesty-note">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-          <span data-i18n="pdn.chart1.note">Bars show relative change (baseline = 100), reflecting the stated 30% reduction — not absolute minutes/hours, which weren't tracked as a public metric.</span>
-        </div>
-      </div>
-
-      <div class="visual-panel hud reveal">
-        <div class="corner tl"></div><div class="corner br"></div>
-        <div class="vp-head">
-          <h3 data-i18n="pdn.chart2.title">Test coverage</h3>
-          <span class="vp-sub" data-i18n="pdn.chart2.sub">56 automated pytest cases across the pipeline &amp; API</span>
-        </div>
-        <div class="test-grid">
-          <!-- 56 cells -->
-          <div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div>
-          <div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div>
-          <div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div>
-          <div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div><div class="test-dot"></div>
-        </div>
-      </div>
-
-      <h2 data-i18n="pdn.h2_proof">Proof of concept — runnable public code</h2>
-      <div class="demo-badge">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-        <span data-i18n="demo.badge">Public synthetic demo</span>
-      </div>
-      <p data-i18n="pdn.p_proof">Promobile's real telemetry is proprietary, so it can't be published — but the modeling approach, the API, and the dashboard pattern all can. Below is a small, runnable, public reconstruction: the same Random Forest approach trained on synthetic telemetry with realistic noise and overlap, wrapped in a FastAPI service and a Streamlit dashboard, with 11 example tests — the same shapes as production, standing on synthetic data instead of Promobile's real telemetry.</p>
-      <div class="code-block">
-        <span class="c-file">synthetic_demo.py</span>
-        <pre><code>from model import FEATURES, build_classifier, make_synthetic_telemetry
-
-X, y = make_synthetic_telemetry()
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.25, stratify=y, random_state=42
-)
-clf = build_classifier()
-clf.fit(X_train, y_train)
-preds = clf.predict(X_test)
-f1 = f1_score(y_test, preds)  # -&gt; 0.975 on this run's holdout</code></pre>
-      </div>
+      <h2 data-i18n="pd.results">Results</h2>
+      <p data-i18n="proj.net.res">The model detects 72 of 74 incidents, with a median delay of 3.5 hours. A simple z-score rule finds 70, but raises about 12 times more false alarms. The gain is in precision, which decides whether a team keeps reading the alerts.</p>
       <figure class="chart-figure">
-        <img src="code/network-anomaly-detection/out/feature_importance.png" alt="Feature importance bar chart from the Random Forest trained on synthetic telemetry" loading="lazy">
-        <figcaption data-i18n="pdn.proof_caption">Real chart from this repo's demo run — feature importance from a Random Forest trained on synthetic telemetry (F1 ≈ 0.97 on the synthetic holdout set).</figcaption>
+        <img src="../assets/projects/anomaly-dashboard.png" alt="The Streamlit dashboard. Shaded bands are true incidents, red dots are alerts." loading="lazy">
+        <figcaption data-i18n="proj.net.fig1">The Streamlit dashboard. Shaded bands are true incidents, red dots are alerts.</figcaption>
       </figure>
-      <div class="code-block">
-        <span class="c-file">api.py</span>
-        <pre><code>@app.post("/predict", response_model=PredictionResponse)
-def predict(reading: TelemetryReading):
-    clf = get_model()
-    try:
-        X = features_from_dict(reading.model_dump())
-    except ValueError as e:
-        raise HTTPException(status_code=422, detail=str(e))
-    proba = float(clf.predict_proba(X)[0][1])
-    return PredictionResponse(
-        anomaly=bool(proba &gt;= 0.5),
-        anomaly_probability=round(proba, 4),
-        features_used=FEATURES,
-    )</code></pre>
-      </div>
-      <p class="mono" style="font-size:0.85rem; color:var(--text-mute); margin:-6px 0 16px;" data-i18n="pdn.proof_note2">Same request/response shape as the production service — pydantic validation, a real 422 on a malformed request, a 503 if the model isn't loaded. <code>dashboard.py</code> wraps the same model in a small Streamlit view for a non-technical audience. Both run locally with the commands in the README.</p>
-      <div class="proof-links">
-        <a class="btn btn-outline" href="code/network-anomaly-detection/README.md" target="_blank" rel="noopener" data-i18n="proof.readme">README</a>
-        <a class="btn btn-outline" href="code/network-anomaly-detection/synthetic_demo.py" target="_blank" rel="noopener" data-i18n="pdn.proof_viewcode">View synthetic_demo.py</a>
-        <a class="btn btn-outline" href="code/network-anomaly-detection/model.py" target="_blank" rel="noopener" data-i18n="pdn.proof_viewmodel">View model.py</a>
-        <a class="btn btn-outline" href="code/network-anomaly-detection/api.py" target="_blank" rel="noopener" data-i18n="pdn.proof_viewapi">View api.py</a>
-        <a class="btn btn-outline" href="code/network-anomaly-detection/dashboard.py" target="_blank" rel="noopener" data-i18n="pdn.proof_viewdashboard">View dashboard.py</a>
-        <a class="btn btn-outline" href="code/network-anomaly-detection/tests/test_model.py" target="_blank" rel="noopener" data-i18n="pdn.proof_viewtests">View tests (11 passing)</a>
-        <a class="btn btn-outline" href="code/network-anomaly-detection/requirements.txt" target="_blank" rel="noopener" data-i18n="proof.requirements">requirements.txt</a>
-      </div>
-
-      <h2 data-i18n="pdn.h2_results">Results</h2>
-      <p data-i18n="pdn.p_results">The classifier reaches a high F1-score on held-out network data, and applying it in the resolution workflow cut network incident resolution time by roughly 30% — the same anomaly-detection work reflected in the Telecom KPI Dashboard's data-quality layer.</p>
-
-      <h2 data-i18n="pdn.h2_next">What I'd extend next</h2>
-      <p data-i18n="pdn.p_next">Longer term, this is a natural candidate for a lightweight drift-monitoring layer on the model itself, and for expanding the feature set with time-series features once more historical seasons of data are available.</p>
+      <figure class="chart-figure">
+        <img src="../assets/projects/anomaly-evaluation.png" alt="Precision and recall on unseen weeks, and the strongest features." loading="lazy">
+        <figcaption data-i18n="proj.net.fig2">Precision and recall on unseen weeks, and the strongest features.</figcaption>
+      </figure>
+      <h2 data-i18n="pd.limits">Limits</h2>
+      <p data-i18n="proj.net.lim">Simulated incidents are cleaner than real ones, so real performance would be lower. Real labels also arrive late and incomplete.</p>
     </div>
-
     <aside>
       <div class="side-card hud reveal">
-        <h4 data-i18n="pd.impact">Impact</h4>
-        <div class="result-list">
-          <div><div class="r-value">30%</div><div class="r-label" data-i18n="pdn.impact1">Faster network incident resolution</div></div>
-          <div><div class="r-value" data-i18n="pdn.impact2v">High F1</div><div class="r-label" data-i18n="pdn.impact2">Random Forest classifier performance</div></div>
-          <div><div class="r-value">56</div><div class="r-label" data-i18n="pdn.impact3">Automated pytest tests</div></div>
-        </div>
+        <h4 data-i18n="pd.code">Code</h4>
+        <a class="btn btn-outline" style="width:100%; justify-content:center;" href="https://github.com/Cheikhnag05/network-telemetry-anomaly-detection" target="_blank" rel="noopener" data-i18n="pd.viewrepo">View the repository</a>
       </div>
       <div class="side-card hud reveal reveal-d1">
         <h4 data-i18n="pd.stack">Stack</h4>
-        <div class="chip-list">
-          <span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">pandas</span>
-          <span class="chip">FastAPI</span><span class="chip">Streamlit</span><span class="chip">pytest</span>
-        </div>
+        <div class="chip-list"><span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">Streamlit</span><span class="chip">Random Forest</span></div>
       </div>
       <div class="side-card hud reveal reveal-d2">
-        <h4 data-i18n="pd.code">Code</h4>
-        <p class="mono" style="font-size:0.85rem; color:var(--text-mute); margin:0 0 12px;" data-i18n="pdn.code_note">Production code is internal to Promobile. A public, runnable demo of the same modeling approach is below.</p>
-        <a class="btn btn-outline" style="width:100%; justify-content:center;" href="code/network-anomaly-detection/README.md" target="_blank" rel="noopener" data-i18n="pdn.code_cta">Browse the public demo</a>
+        <h4 data-i18n="pd.why">Related work experience</h4>
+        <p style="font-size:0.9rem; margin:0;" data-i18n="proj.net.why">At Promobile I prepare and audit telemetry for a Random Forest workflow. This project is separate and uses none of that data.</p>
       </div>
     </aside>
   </div>
-
   <div class="wrap">
     <div class="project-nav">
-      <a href="../projects.html">← <span data-i18n="pdn.nav_all">All projects</span></a>
-      <a href="aviation-ops-analysis.html"><span data-i18n="pdn.nav_next">Aviation Ops Analysis</span> →</a>
+      <a href="../projects.html">← <span data-i18n="pd.all">All projects</span></a>
+      <a href="experimentation-srm-metric-tree.html"><span data-i18n="proj.exp2.title">Experimentation, SRM &amp; Metric Trees</span> →</a>
     </div>
   </div>
 </section>

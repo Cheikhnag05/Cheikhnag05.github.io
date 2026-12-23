@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Telecom West Africa Market — Cheikhna Gueye</title>
-<meta name="description" content="Independent market research modeling the 2026 telecom market across Senegal, Côte d'Ivoire and Mali.">
+<title>West Africa Telecom Market Model — Cheikhna Gueye</title>
+<meta name="description" content="A dashboard and API for exploring a simulated telecom market across Senegal, Côte d&#x27;Ivoire and Mali.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Telecom West Africa Market — Cheikhna Gueye">
-<meta property="og:description" content="Independent market research modeling the 2026 telecom market across Senegal, Côte d'Ivoire and Mali.">
+<meta property="og:title" content="West Africa Telecom Market Model — Cheikhna Gueye">
+<meta property="og:description" content="A dashboard and API for exploring a simulated telecom market across Senegal, Côte d&#x27;Ivoire and Mali.">
 <meta property="og:image" content="../assets/cheikhna-headshot.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Telecom West Africa Market — Cheikhna Gueye">
-<meta name="twitter:description" content="Independent market research modeling the 2026 telecom market across Senegal, Côte d'Ivoire and Mali.">
+<meta name="twitter:title" content="West Africa Telecom Market Model — Cheikhna Gueye">
+<meta name="twitter:description" content="A dashboard and API for exploring a simulated telecom market across Senegal, Côte d&#x27;Ivoire and Mali.">
 <meta name="twitter:image" content="../assets/cheikhna-headshot.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305070d'/%3E%3Ctext x='16' y='22' font-size='15' font-family='monospace' font-weight='700' fill='%2335e7ff' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,131 +54,45 @@
 
 <section class="project-hero">
   <div class="wrap">
-    <p class="breadcrumb reveal"><a href="../projects.html" data-i18n="nav.projects">Projects</a> / <span data-i18n="pdm.breadcrumb">Telecom West Africa Market</span></p>
-    <h1 class="reveal reveal-d1" data-i18n="pdm.h1">Telecom West Africa Market</h1>
-    <p class="org-line reveal reveal-d1" data-i18n="pdm.org_line">Independent research — Telecom · Senegal, Côte d'Ivoire &amp; Mali</p>
-    <div class="tag-row reveal reveal-d2">
-      <span class="tag">Python</span>
-      <span class="tag">SQL</span>
-      <span class="tag">BigQuery</span>
-      <span class="tag">Looker</span>
-      <span class="tag">scikit-learn</span>
-    </div>
-    <div class="hero-stat-row reveal reveal-d3">
-      <div class="hero-stat-pill hud"><div class="v" data-i18n="pdm.stat1.v">3</div><div class="l" data-i18n="pdm.stat1.l">Countries covered</div></div>
-      <div class="hero-stat-pill hud"><div class="v" data-i18n="pdm.stat2.v">9</div><div class="l" data-i18n="pdm.stat2.l">Operators analyzed</div></div>
-      <div class="hero-stat-pill hud"><div class="v" data-i18n="pdm.stat3.v">$813.6M</div><div class="l" data-i18n="pdm.stat3.l">Est. 2026 market revenue</div></div>
-    </div>
+    <p class="breadcrumb reveal"><a href="../projects.html" data-i18n="nav.projects">Projects</a> / <span data-i18n="proj.mkt.title">West Africa Telecom Market Model</span></p>
+    <h1 class="reveal reveal-d1" data-i18n="proj.mkt.title">West Africa Telecom Market Model</h1>
+    <p class="org-line reveal reveal-d1" data-i18n="proj.mkt.desc">A dashboard and API for exploring a simulated telecom market across Senegal, Côte d'Ivoire and Mali.</p>
+    <div class="tag-row reveal reveal-d2"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">PostgreSQL schema</span></div>
+    <div class="hero-stat-row reveal reveal-d3"><div class="hero-stat-pill hud"><div class="v" data-i18n="proj.mkt.stat1v">3</div><div class="l" data-i18n="proj.mkt.stat1">Countries</div></div><div class="hero-stat-pill hud"><div class="v" data-i18n="proj.mkt.stat2v">540</div><div class="l" data-i18n="proj.mkt.stat2">Simulated monthly records</div></div><div class="hero-stat-pill hud"><div class="v" data-i18n="proj.mkt.stat3v">6</div><div class="l" data-i18n="proj.mkt.stat3">Dashboard pages</div></div></div>
   </div>
 </section>
 
 <section>
   <div class="wrap detail-grid">
     <div class="prose">
-      <h2 data-i18n="pdm.h2_problem">The problem</h2>
-      <p data-i18n="pdm.p_problem">West Africa's telecom sector spans multiple national regulators, currencies and operators, with no single consolidated view of how the market breaks down operator-by-operator, country-by-country. Understanding the shape of that market — who the players are and roughly what the market is worth — meant building the dataset from the ground up.</p>
-
-      <div class="visual-panel hud reveal">
-        <div class="corner tl"></div><div class="corner br"></div>
-        <div class="vp-head">
-          <h3 data-i18n="pdm.scope.title">Scope of the analysis</h3>
-          <span class="vp-sub" data-i18n="pdm.scope.sub">From countries down to a modeled revenue estimate</span>
-        </div>
-        <div class="funnel">
-          <div class="funnel-row">
-            <div class="fl-label" data-i18n="pdm.scope.row1">Countries</div>
-            <div class="funnel-bar-track"><div class="funnel-bar" data-grow-width="30%" style="width:0" data-i18n="pdm.scope.row1v">Senegal · Côte d'Ivoire · Mali</div></div>
-            <div class="fl-value">3</div>
-          </div>
-          <div class="funnel-row">
-            <div class="fl-label" data-i18n="pdm.scope.row2">Operators</div>
-            <div class="funnel-bar-track"><div class="funnel-bar" data-grow-width="50%" style="width:0" data-i18n="pdm.scope.row2v">Across all 3 markets</div></div>
-            <div class="fl-value">9</div>
-          </div>
-          <div class="funnel-row">
-            <div class="fl-label" data-i18n="pdm.scope.row3">KPI records</div>
-            <div class="funnel-bar-track"><div class="funnel-bar" data-grow-width="78%" style="width:0" data-i18n="pdm.scope.row3v">Monthly operator-country level</div></div>
-            <div class="fl-value">540</div>
-          </div>
-          <div class="funnel-row">
-            <div class="fl-label" data-i18n="pdm.scope.row4">Market modeled</div>
-            <div class="funnel-bar-track"><div class="funnel-bar" data-grow-width="100%" style="width:0" data-i18n="pdm.scope.row4v">Estimated 2026 revenue</div></div>
-            <div class="fl-value">$813.6M</div>
-          </div>
-        </div>
-        <div class="honesty-note">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-          <span data-i18n="pdm.scope.note">Bar lengths here represent relative scale, not a shared unit across rows — each row's number is the real figure from the analysis.</span>
-        </div>
-      </div>
-
-      <h2 data-i18n="pdm.h2_approach">The approach</h2>
+      <div class="demo-badge"><span data-i18n="pd.badge">Personal project · simulated data</span></div>
+      <p data-i18n="proj.mkt.intro">Comparing operators across countries needs one consistent structure for subscribers, ARPU, churn and coverage. This project builds that structure and the tools to explore it.</p>
+      <h2 data-i18n="pd.how">How it works</h2>
       <ul>
-        <li data-i18n="pdm.li1">Scoped the analysis to <b>3 countries — Senegal, Côte d'Ivoire and Mali</b> — covering <b>9 telecom operators</b>.</li>
-        <li data-i18n="pdm.li2">Assembled <b>540 monthly operator-country KPI records</b> using Python and SQL, staged in BigQuery.</li>
-        <li data-i18n="pdm.li3">Applied scikit-learn to model market dynamics, arriving at an estimated <b>$813.6M USD 2026 market revenue</b> figure across the three markets.</li>
-        <li data-i18n="pdm.li4">Built out Looker views to make the operator-country breakdown explorable rather than static.</li>
+        <li data-i18n="proj.mkt.how1"><b>Model.</b> Assumptions for 9 operator-country pairs produce monthly figures from 2022 to 2026.</li>
+        <li data-i18n="proj.mkt.how2"><b>Serve.</b> A FastAPI service filters by country and year.</li>
+        <li data-i18n="proj.mkt.how3"><b>Explore.</b> A React dashboard covers penetration, ARPU, churn and coverage.</li>
       </ul>
-
-      <h2 data-i18n="pdm.h2_proof">Proof of concept — runnable public code</h2>
-      <div class="demo-badge">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-        <span data-i18n="demo.badge">Public synthetic demo</span>
-      </div>
-      <p data-i18n="pdm.p_proof">The original analysis ran on proprietary/aggregated operator disclosures I can't republish. Below is a small, runnable, public reconstruction of the modeling step on a synthetic sample with the same schema — so the pipeline itself (not the original sourced figures) is fully inspectable.</p>
-      <div class="code-block">
-        <span class="c-file">market_model.py</span>
-        <pre><code>df["monthly_revenue_usd"] = (
-    df["subscribers_k"] * 1000 * df["arpu_usd"]
-)
-df["annualized_revenue_usd"] = df["monthly_revenue_usd"] * 12
-by_country = (
-    df.groupby("country")["annualized_revenue_usd"]
-      .sum().sort_values(ascending=False)
-)</code></pre>
-      </div>
-      <figure class="chart-figure">
-        <img src="code/telecom-west-africa-market/out/revenue_by_country.png" alt="Bar chart of modeled annualized revenue by country, computed from the sample dataset in this repo" loading="lazy">
-        <figcaption data-i18n="pdm.proof_caption">Real chart from this repo's sample run — modeled annualized revenue by country from the synthetic sample dataset (illustrative numbers, not the original analysis's sourced figures).</figcaption>
-      </figure>
-      <div class="proof-links">
-        <a class="btn btn-outline" href="code/telecom-west-africa-market/README.md" target="_blank" rel="noopener" data-i18n="proof.readme">README</a>
-        <a class="btn btn-outline" href="code/telecom-west-africa-market/market_model.py" target="_blank" rel="noopener" data-i18n="pdm.proof_viewcode">View market_model.py</a>
-        <a class="btn btn-outline" href="code/telecom-west-africa-market/data/operator_kpis_sample.csv" target="_blank" rel="noopener" data-i18n="proof.data">Sample data (CSV)</a>
-      </div>
-
-      <h2 data-i18n="pdm.h2_why">Why it matters</h2>
-      <p data-i18n="pdm.p_why">This started as a personal deep-dive into a market Cheikhna knows firsthand from working in Senegalese telecom, and it doubles as a demonstration of taking a market analysis from raw assumptions to a structured, model-backed estimate end-to-end — sourcing, cleaning, modeling and presenting.</p>
+      <h2 data-i18n="pd.results">Results</h2>
+      <p data-i18n="proj.mkt.res">The result is a working structure and interface, not market research. The next step is to replace the assumptions with published regulator figures, each with its source.</p>
+      <h2 data-i18n="pd.limits">Limits</h2>
+      <p data-i18n="proj.mkt.lim">Every figure is simulated and should not be quoted as market data. Operator names are real, but the numbers are not.</p>
     </div>
-
     <aside>
       <div class="side-card hud reveal">
-        <h4 data-i18n="pdm.scope_side">Scope</h4>
-        <div class="result-list">
-          <div><div class="r-value">3</div><div class="r-label" data-i18n="pdm.side1">Countries: Senegal, Côte d'Ivoire, Mali</div></div>
-          <div><div class="r-value">9</div><div class="r-label" data-i18n="pdm.side2">Telecom operators analyzed</div></div>
-          <div><div class="r-value">540</div><div class="r-label" data-i18n="pdm.side3">Monthly operator-country KPI records</div></div>
-          <div><div class="r-value">$813.6M</div><div class="r-label" data-i18n="pdm.side4">Estimated 2026 market revenue (USD)</div></div>
-        </div>
+        <h4 data-i18n="pd.code">Code</h4>
+        <a class="btn btn-outline" style="width:100%; justify-content:center;" href="https://github.com/Cheikhnag05/west-africa-telecom-intelligence" target="_blank" rel="noopener" data-i18n="pd.viewrepo">View the repository</a>
       </div>
       <div class="side-card hud reveal reveal-d1">
         <h4 data-i18n="pd.stack">Stack</h4>
-        <div class="chip-list">
-          <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">BigQuery</span><span class="chip">Looker</span><span class="chip">scikit-learn</span>
-        </div>
-      </div>
-      <div class="side-card hud reveal reveal-d2">
-        <h4 data-i18n="pd.code">Code</h4>
-        <p class="mono" style="font-size:0.85rem; color:var(--text-mute); margin:0 0 12px;" data-i18n="pdm.code_note">Sourced figures aren't republishable, but the modeling pipeline is. Browse a public, runnable sample version below.</p>
-        <a class="btn btn-outline" style="width:100%; justify-content:center;" href="code/telecom-west-africa-market/README.md" target="_blank" rel="noopener" data-i18n="pdm.code_cta">Browse the public demo</a>
+        <div class="chip-list"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">PostgreSQL schema</span></div>
       </div>
     </aside>
   </div>
-
   <div class="wrap">
     <div class="project-nav">
-      <a href="aviation-ops-analysis.html">← <span data-i18n="pdm.nav_prev">Aviation Ops Analysis</span></a>
-      <a href="telecom-kpi-dashboard.html"><span data-i18n="pdm.nav_next">Telecom KPI Dashboard</span> →</a>
+      <a href="../projects.html">← <span data-i18n="pd.all">All projects</span></a>
+      <a href="network-anomaly-detection.html"><span data-i18n="proj.net.title">Network Telemetry Anomaly Detection</span> →</a>
     </div>
   </div>
 </section>

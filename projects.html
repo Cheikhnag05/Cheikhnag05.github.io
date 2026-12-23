@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Projects — Cheikhna Gueye</title>
-<meta name="description" content="Data analytics and machine learning project case studies by Cheikhna Gueye.">
+<meta name="description" content="Personal data projects by Cheikhna Gueye: SQL reconciliation, experimentation, anomaly detection and operational KPIs.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Projects — Cheikhna Gueye">
-<meta property="og:description" content="Data analytics and machine learning project case studies by Cheikhna Gueye.">
+<meta property="og:description" content="Personal data projects by Cheikhna Gueye: SQL reconciliation, experimentation, anomaly detection and operational KPIs.">
 <meta property="og:image" content="assets/cheikhna-headshot.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Projects — Cheikhna Gueye">
-<meta name="twitter:description" content="Data analytics and machine learning project case studies by Cheikhna Gueye.">
+<meta name="twitter:description" content="Personal data projects by Cheikhna Gueye: SQL reconciliation, experimentation, anomaly detection and operational KPIs.">
 <meta name="twitter:image" content="assets/cheikhna-headshot.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305070d'/%3E%3Ctext x='16' y='22' font-size='15' font-family='monospace' font-weight='700' fill='%2335e7ff' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,7 +56,7 @@
   <div class="wrap">
     <p class="eyebrow-pill"><span class="dot"></span> <span data-i18n="projlist.eyebrow">Case studies</span></p>
     <h1 class="reveal" data-i18n="projlist.h1">Projects</h1>
-    <p class="org-line reveal reveal-d1" data-i18n="projlist.org_line">Data pipelines, BI dashboards and a production ML model — telecom, aviation, and an independent market study. Each case study includes a pipeline diagram and a results chart.</p>
+    <p class="org-line reveal reveal-d1" data-i18n="projlist.org_line">Personal projects in SQL, Python and statistics. All data is simulated, all code is public.</p>
   </div>
 </section>
 
@@ -65,67 +65,68 @@
     <div class="card-grid">
 
       <article class="project-card hud reveal">
-        <div class="mini-chart" aria-hidden="true">
-          <div class="bar" style="height:38%"></div><div class="bar" style="height:52%"></div><div class="bar" style="height:44%"></div><div class="bar" style="height:70%"></div><div class="bar" style="height:60%"></div><div class="bar" style="height:88%"></div><div class="bar" style="height:76%"></div>
-        </div>
-        <div class="tag-row"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">Random Forest</span><span class="tag">FastAPI</span><span class="tag">Streamlit</span></div>
-        <h3 data-i18n="proj.network.title">Network Anomaly Detection</h3>
-        <p class="project-org" data-i18n="proj.network.org">Promobile · Telecom</p>
-        <p class="desc" data-i18n="proj.network.desc">A Random Forest classifier plus a full ML pipeline — FastAPI backend and Streamlit dashboard, validated by a 56-test pytest suite — that flags network anomalies before they become outages.</p>
+        <div class="tag-row"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">Streamlit</span><span class="tag">Random Forest</span></div>
+        <h3 data-i18n="proj.net.title">Network Telemetry Anomaly Detection</h3>
+        <p class="project-org" data-i18n="pd.badge">Personal project · simulated data</p>
+        <p class="desc" data-i18n="proj.net.desc">A Random Forest and Streamlit dashboard that find network incidents in hourly cell telemetry, tested on weeks the model never saw.</p>
         <div class="mini-stats">
-          <div><div class="m-value">30%</div><div class="m-label" data-i18n="proj.network.stat1">Faster resolution</div></div>
-          <div><div class="m-value">56</div><div class="m-label" data-i18n="proj.network.stat2">Pytest tests</div></div>
-          <div><div class="m-value">High</div><div class="m-label" data-i18n="proj.network.stat3">F1-score</div></div>
+          <div><div class="m-value" data-i18n="proj.net.stat1v">72 / 74</div><div class="m-label" data-i18n="proj.net.stat1">Incidents detected</div></div>
+          <div><div class="m-value" data-i18n="proj.net.stat2v">0.74</div><div class="m-label" data-i18n="proj.net.stat2">PR-AUC (baseline: 0.07)</div></div>
+          <div><div class="m-value" data-i18n="proj.net.stat3v">10 / day</div><div class="m-label" data-i18n="proj.net.stat3">False-alarm hours, 60 cells</div></div>
         </div>
-        <a class="card-link" href="projects/network-anomaly-detection.html"><span data-i18n="proj.readcase">Read the case study</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        <a class="card-link" href="projects/network-anomaly-detection.html"><span data-i18n="proj.readcase">See the project</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
       </article>
 
       <article class="project-card hud reveal reveal-d1">
-        <div class="mini-chart" aria-hidden="true">
-          <div class="bar" style="height:30%"></div><div class="bar" style="height:34%"></div><div class="bar" style="height:48%"></div><div class="bar" style="height:40%"></div><div class="bar" style="height:66%"></div><div class="bar" style="height:58%"></div><div class="bar" style="height:82%"></div>
-        </div>
-        <div class="tag-row"><span class="tag">SQL</span><span class="tag">BigQuery</span><span class="tag">Looker Studio</span></div>
-        <h3 data-i18n="proj.aviation.title">Aviation Ops Analysis</h3>
-        <p class="project-org" data-i18n="proj.aviation.org">Turkish Airlines · Aviation</p>
-        <p class="desc" data-i18n="proj.aviation.desc">Analyzed 2M+ operational records to define 12 critical KPIs with business stakeholders, cutting decision turnaround from two days to a few hours.</p>
+        <div class="tag-row"><span class="tag">Python</span><span class="tag">A/B testing</span><span class="tag">SciPy</span><span class="tag">Jupyter</span></div>
+        <h3 data-i18n="proj.exp2.title">Experimentation, SRM &amp; Metric Trees</h3>
+        <p class="project-org" data-i18n="pd.badge">Personal project · simulated data</p>
+        <p class="desc" data-i18n="proj.exp2.desc">A notebook that takes a search-ranking A/B test from assignment to launch decision, and checks each statistical choice by simulation.</p>
         <div class="mini-stats">
-          <div><div class="m-value">2M+</div><div class="m-label" data-i18n="proj.aviation.stat1">Records analyzed</div></div>
-          <div><div class="m-value">12</div><div class="m-label" data-i18n="proj.aviation.stat2">Critical KPIs</div></div>
-          <div><div class="m-value">2d→hrs</div><div class="m-label" data-i18n="proj.aviation.stat3">Turnaround</div></div>
+          <div><div class="m-value" data-i18n="proj.exp2.stat1v">10.4%</div><div class="m-label" data-i18n="proj.exp2.stat1">False positives, naive test</div></div>
+          <div><div class="m-value" data-i18n="proj.exp2.stat2v">5.7%</div><div class="m-label" data-i18n="proj.exp2.stat2">False positives, delta method</div></div>
+          <div><div class="m-value" data-i18n="proj.exp2.stat3v">23%</div><div class="m-label" data-i18n="proj.exp2.stat3">False positives with daily peeking</div></div>
         </div>
-        <a class="card-link" href="projects/aviation-ops-analysis.html"><span data-i18n="proj.readcase">Read the case study</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        <a class="card-link" href="projects/experimentation-srm-metric-tree.html"><span data-i18n="proj.readcase">See the project</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
       </article>
 
       <article class="project-card hud reveal reveal-d2">
-        <div class="mini-chart" aria-hidden="true">
-          <div class="bar" style="height:80%"></div><div class="bar" style="height:56%"></div><div class="bar" style="height:64%"></div><div class="bar" style="height:40%"></div><div class="bar" style="height:48%"></div><div class="bar" style="height:34%"></div><div class="bar" style="height:26%"></div>
-        </div>
-        <div class="tag-row"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">BigQuery</span><span class="tag">Looker</span><span class="tag">scikit-learn</span></div>
-        <h3 data-i18n="proj.market.title">Telecom West Africa Market</h3>
-        <p class="project-org" data-i18n="proj.market.org">Independent research · Telecom</p>
-        <p class="desc" data-i18n="proj.market.desc">Modeled the 2026 telecom market across Senegal, Côte d'Ivoire and Mali — 9 operators, 540 monthly operator-country KPI records, and an estimated $813.6M USD in market revenue.</p>
+        <div class="tag-row"><span class="tag">SQL</span><span class="tag">DuckDB</span><span class="tag">T-SQL</span><span class="tag">Data quality</span></div>
+        <h3 data-i18n="proj.cdr.title">Telecom CDR Reconciliation</h3>
+        <p class="project-org" data-i18n="pd.badge">Personal project · simulated data</p>
+        <p class="desc" data-i18n="proj.cdr.desc">A SQL pipeline that validates call detail records, quarantines bad rows, and reconciles network usage with billing record by record.</p>
         <div class="mini-stats">
-          <div><div class="m-value">3</div><div class="m-label" data-i18n="proj.market.stat1">Countries</div></div>
-          <div><div class="m-value">9</div><div class="m-label" data-i18n="proj.market.stat2">Operators</div></div>
-          <div><div class="m-value">$813.6M</div><div class="m-label" data-i18n="proj.market.stat3">Market modeled</div></div>
+          <div><div class="m-value" data-i18n="proj.cdr.stat1v">297K</div><div class="m-label" data-i18n="proj.cdr.stat1">CDRs reconciled with billing</div></div>
+          <div><div class="m-value" data-i18n="proj.cdr.stat2v">100%</div><div class="m-label" data-i18n="proj.cdr.stat2">Planted defects found</div></div>
+          <div><div class="m-value" data-i18n="proj.cdr.stat3v">6</div><div class="m-label" data-i18n="proj.cdr.stat3">Controls that stop a bad run</div></div>
         </div>
-        <a class="card-link" href="projects/telecom-west-africa-market.html"><span data-i18n="proj.readcase">Read the case study</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        <a class="card-link" href="projects/telecom-cdr-reconciliation.html"><span data-i18n="proj.readcase">See the project</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
       </article>
 
       <article class="project-card hud reveal reveal-d3">
-        <div class="mini-chart" aria-hidden="true">
-          <div class="bar" style="height:90%"></div><div class="bar" style="height:84%"></div><div class="bar" style="height:88%"></div><div class="bar" style="height:78%"></div><div class="bar" style="height:82%"></div><div class="bar" style="height:70%"></div><div class="bar" style="height:60%"></div>
-        </div>
-        <div class="tag-row"><span class="tag">Stitch</span><span class="tag">SQL</span><span class="tag">BigQuery</span><span class="tag">Looker Studio</span></div>
-        <h3 data-i18n="proj.kpi.title">Telecom KPI Dashboard</h3>
-        <p class="project-org" data-i18n="proj.kpi.org">Promobile · Telecom</p>
-        <p class="desc" data-i18n="proj.kpi.desc">An 8M-row/day ingestion pipeline with 100% automated reporting and continuous data-quality rules running in production.</p>
+        <div class="tag-row"><span class="tag">SQL</span><span class="tag">DuckDB</span><span class="tag">FastAPI</span><span class="tag">React</span></div>
+        <h3 data-i18n="proj.fly.title">Flight Operations Analytics</h3>
+        <p class="project-org" data-i18n="pd.badge">Personal project · simulated data</p>
+        <p class="desc" data-i18n="proj.fly.desc">Twelve operational KPIs in SQL, a KPI dictionary, an API and a dashboard, built on 330K simulated Houston flights.</p>
         <div class="mini-stats">
-          <div><div class="m-value">8M+</div><div class="m-label" data-i18n="proj.kpi.stat1">Rows / day</div></div>
-          <div><div class="m-value">100%</div><div class="m-label" data-i18n="proj.kpi.stat2">Automated</div></div>
-          <div><div class="m-value">40%</div><div class="m-label" data-i18n="proj.kpi.stat3">Less manual work</div></div>
+          <div><div class="m-value" data-i18n="proj.fly.stat1v">12</div><div class="m-label" data-i18n="proj.fly.stat1">KPIs defined in SQL</div></div>
+          <div><div class="m-value" data-i18n="proj.fly.stat2v">330K</div><div class="m-label" data-i18n="proj.fly.stat2">Simulated flights</div></div>
+          <div><div class="m-value" data-i18n="proj.fly.stat3v">6</div><div class="m-label" data-i18n="proj.fly.stat3">Dashboard pages</div></div>
         </div>
-        <a class="card-link" href="projects/telecom-kpi-dashboard.html"><span data-i18n="proj.readcase">Read the case study</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        <a class="card-link" href="projects/aviation-ops-analysis.html"><span data-i18n="proj.readcase">See the project</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </article>
+
+      <article class="project-card hud reveal">
+        <div class="tag-row"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">PostgreSQL schema</span></div>
+        <h3 data-i18n="proj.mkt.title">West Africa Telecom Market Model</h3>
+        <p class="project-org" data-i18n="pd.badge">Personal project · simulated data</p>
+        <p class="desc" data-i18n="proj.mkt.desc">A dashboard and API for exploring a simulated telecom market across Senegal, Côte d'Ivoire and Mali.</p>
+        <div class="mini-stats">
+          <div><div class="m-value" data-i18n="proj.mkt.stat1v">3</div><div class="m-label" data-i18n="proj.mkt.stat1">Countries</div></div>
+          <div><div class="m-value" data-i18n="proj.mkt.stat2v">540</div><div class="m-label" data-i18n="proj.mkt.stat2">Simulated monthly records</div></div>
+          <div><div class="m-value" data-i18n="proj.mkt.stat3v">6</div><div class="m-label" data-i18n="proj.mkt.stat3">Dashboard pages</div></div>
+        </div>
+        <a class="card-link" href="projects/telecom-west-africa-market.html"><span data-i18n="proj.readcase">See the project</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
       </article>
 
     </div>
@@ -134,7 +135,7 @@
 
 <section class="alt">
   <div class="wrap" style="text-align:center;">
-    <p class="mono" style="color:var(--text-dim); margin-bottom:18px;" data-i18n="projlist.more">More project code lives on GitHub — repos get linked in here as they're published.</p>
+    <p class="mono" style="color:var(--text-dim); margin-bottom:18px;" data-i18n="projlist.more">All code is on GitHub.</p>
     <a class="btn btn-outline" href="https://github.com/Cheikhnag05" target="_blank" rel="noopener" data-i18n="projlist.viewgithub">View GitHub profile</a>
   </div>
 </section>

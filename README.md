@@ -7,19 +7,13 @@ build step, no framework — deployed with GitHub Pages.
 ## Structure
 
 ```
-index.html                          Home
-experience.html                     Full experience timeline
-projects.html                       Project index
-projects/
-  network-anomaly-detection.html
-  aviation-ops-analysis.html
-  telecom-west-africa-market.html
-  telecom-kpi-dashboard.html
-education.html                      Education, skills, languages
-contact.html                        Contact info + résumé download
-css/style.css                       Shared design system
-js/main.js                          Mobile nav + active-link highlighting
+index.html, experience.html, projects.html, education.html, contact.html
+projects/                           One page per project (code lives in its own repo)
+assets/projects/                    Charts taken from those repos
 assets/Cheikhna_Gueye_Resume.pdf    Downloadable résumé
+css/style.css                       Shared design
+js/i18n.js                          All English and French text
+js/main.js, js/theme.js             Navigation, animation, dark and light themes
 ```
 
 ## Running locally
@@ -45,6 +39,6 @@ then open `http://localhost:8000`.
 
 ## Updating content
 
-Each project has its own page under `projects/`. Experience, education and
-skills are plain HTML in their respective pages — edit the text directly,
-no templating layer to fight.
+Text lives in two places: `js/i18n.js` (English and French, applied on load) and
+the English default inside each HTML element. Change both, or the page will show
+the `i18n.js` version.

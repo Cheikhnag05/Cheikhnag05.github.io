@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aviation Ops Analysis — Cheikhna Gueye</title>
-<meta name="description" content="SQL and Looker Studio analysis of 2M+ aviation operations records at Turkish Airlines.">
+<title>Flight Operations Analytics — Cheikhna Gueye</title>
+<meta name="description" content="Twelve operational KPIs in SQL, a KPI dictionary, an API and a dashboard, built on 330K simulated Houston flights.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Aviation Ops Analysis — Cheikhna Gueye">
-<meta property="og:description" content="SQL and Looker Studio analysis of 2M+ aviation operations records at Turkish Airlines.">
+<meta property="og:title" content="Flight Operations Analytics — Cheikhna Gueye">
+<meta property="og:description" content="Twelve operational KPIs in SQL, a KPI dictionary, an API and a dashboard, built on 330K simulated Houston flights.">
 <meta property="og:image" content="../assets/cheikhna-headshot.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Aviation Ops Analysis — Cheikhna Gueye">
-<meta name="twitter:description" content="SQL and Looker Studio analysis of 2M+ aviation operations records at Turkish Airlines.">
+<meta name="twitter:title" content="Flight Operations Analytics — Cheikhna Gueye">
+<meta name="twitter:description" content="Twelve operational KPIs in SQL, a KPI dictionary, an API and a dashboard, built on 330K simulated Houston flights.">
 <meta name="twitter:image" content="../assets/cheikhna-headshot.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305070d'/%3E%3Ctext x='16' y='22' font-size='15' font-family='monospace' font-weight='700' fill='%2335e7ff' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,130 +54,54 @@
 
 <section class="project-hero">
   <div class="wrap">
-    <p class="breadcrumb reveal"><a href="../projects.html" data-i18n="nav.projects">Projects</a> / <span data-i18n="pda.breadcrumb">Aviation Ops Analysis</span></p>
-    <h1 class="reveal reveal-d1" data-i18n="pda.h1">Aviation Ops Analysis</h1>
-    <p class="org-line reveal reveal-d1" data-i18n="pda.org_line">Turkish Airlines · Houston, TX — Aviation · 2023–2025</p>
-    <div class="tag-row reveal reveal-d2">
-      <span class="tag">SQL</span>
-      <span class="tag">BigQuery</span>
-      <span class="tag">Looker Studio</span>
-    </div>
-    <div class="hero-stat-row reveal reveal-d3">
-      <div class="hero-stat-pill hud"><div class="v" data-i18n="pda.stat1.v">2M+</div><div class="l" data-i18n="pda.stat1.l">Records analyzed</div></div>
-      <div class="hero-stat-pill hud"><div class="v" data-i18n="pda.stat2.v">12</div><div class="l" data-i18n="pda.stat2.l">Critical KPIs defined</div></div>
-      <div class="hero-stat-pill hud"><div class="v" data-i18n="pda.stat3.v">6</div><div class="l" data-i18n="pda.stat3.l">Dashboards, 3 teams</div></div>
-    </div>
+    <p class="breadcrumb reveal"><a href="../projects.html" data-i18n="nav.projects">Projects</a> / <span data-i18n="proj.fly.title">Flight Operations Analytics</span></p>
+    <h1 class="reveal reveal-d1" data-i18n="proj.fly.title">Flight Operations Analytics</h1>
+    <p class="org-line reveal reveal-d1" data-i18n="proj.fly.desc">Twelve operational KPIs in SQL, a KPI dictionary, an API and a dashboard, built on 330K simulated Houston flights.</p>
+    <div class="tag-row reveal reveal-d2"><span class="tag">SQL</span><span class="tag">DuckDB</span><span class="tag">FastAPI</span><span class="tag">React</span></div>
+    <div class="hero-stat-row reveal reveal-d3"><div class="hero-stat-pill hud"><div class="v" data-i18n="proj.fly.stat1v">12</div><div class="l" data-i18n="proj.fly.stat1">KPIs defined in SQL</div></div><div class="hero-stat-pill hud"><div class="v" data-i18n="proj.fly.stat2v">330K</div><div class="l" data-i18n="proj.fly.stat2">Simulated flights</div></div><div class="hero-stat-pill hud"><div class="v" data-i18n="proj.fly.stat3v">6</div><div class="l" data-i18n="proj.fly.stat3">Dashboard pages</div></div></div>
   </div>
 </section>
 
 <section>
   <div class="wrap detail-grid">
     <div class="prose">
-      <h2 data-i18n="pda.h2_problem">The problem</h2>
-      <p data-i18n="pda.p_problem">Turkish Airlines' Houston operation tracked on-time performance, aircraft rotation and passenger satisfaction across a demanding aerospace environment, but the underlying data lived across disconnected sources with no shared definition of what mattered. Decisions that should have taken hours were taking days while teams reconciled numbers.</p>
-
-      <div class="visual-panel hud reveal">
-        <div class="corner tl"></div><div class="corner br"></div>
-        <div class="vp-head">
-          <h3 data-i18n="pda.arch.title">From raw data to shared dashboards</h3>
-          <span class="vp-sub" data-i18n="pda.arch.sub">Sources → warehouse → KPI definition → Looker Studio → teams</span>
-        </div>
-        <div class="flow-diagram">
-          <div class="flow-node">
-            <div class="fn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 10h16M9 6v12"/></svg></div>
-            <div class="fn-title" data-i18n="pda.arch.n1.title">Ops data sources</div>
-            <div class="fn-sub" data-i18n="pda.arch.n1.sub">On-time · rotation · satisfaction</div>
-          </div>
-          <div class="flow-arrow"><span class="pulse"></span></div>
-          <div class="flow-node">
-            <div class="fn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.66 3.58 3 8 3s8-1.34 8-3V6"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg></div>
-            <div class="fn-title" data-i18n="pda.arch.n2.title">SQL + BigQuery</div>
-            <div class="fn-sub" data-i18n="pda.arch.n2.sub">Data dictionary &amp; mapping</div>
-          </div>
-          <div class="flow-arrow"><span class="pulse"></span></div>
-          <div class="flow-node">
-            <div class="fn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-            <div class="fn-title" data-i18n="pda.arch.n3.title">Stakeholder workshop</div>
-            <div class="fn-sub" data-i18n="pda.arch.n3.sub">12 KPIs agreed</div>
-          </div>
-          <div class="flow-arrow"><span class="pulse"></span></div>
-          <div class="flow-node">
-            <div class="fn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 13h3"/></svg></div>
-            <div class="fn-title" data-i18n="pda.arch.n4.title">Looker Studio</div>
-            <div class="fn-sub" data-i18n="pda.arch.n4.sub">6 dashboards</div>
-          </div>
-          <div class="flow-arrow"><span class="pulse"></span></div>
-          <div class="flow-node">
-            <div class="fn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-3.5 3.5-6 8-6s8 2.5 8 6"/></svg></div>
-            <div class="fn-title" data-i18n="pda.arch.n5.title">3 teams</div>
-            <div class="fn-sub" data-i18n="pda.arch.n5.sub">Shared source of truth</div>
-          </div>
-        </div>
-      </div>
-
-      <h2 data-i18n="pda.h2_approach">The approach</h2>
+      <div class="demo-badge"><span data-i18n="pd.badge">Personal project · simulated data</span></div>
+      <p data-i18n="proj.fly.intro">"On time" can mean several things. This project gives each KPI one written definition and one SQL implementation.</p>
+      <h2 data-i18n="pd.how">How it works</h2>
       <ul>
-        <li data-i18n="pda.li1">Analyzed <b>2M+ operational records</b> spanning on-time performance, aircraft rotation, and passenger satisfaction.</li>
-        <li data-i18n="pda.li2">Partnered directly with business stakeholders to define <b>12 critical KPIs</b> that both technical and non-technical teams could agree on.</li>
-        <li data-i18n="pda.li3">Built <b>6 Looker Studio dashboards</b>, adopted across 3 teams, that turned those KPIs into a shared, always-current view.</li>
-        <li data-i18n="pda.li4">Contributed to data source mapping and the operational data dictionary, so the KPI definitions stayed consistent as new data sources were added.</li>
-        <li data-i18n="pda.li5">Automated recurring reporting in Python, removing a weekly manual assembly step.</li>
+        <li data-i18n="proj.fly.how1"><b>Define.</b> A dictionary states what each KPI counts and over which flights.</li>
+        <li data-i18n="proj.fly.how2"><b>Compute.</b> One query returns all 12 KPIs per carrier and year.</li>
+        <li data-i18n="proj.fly.how3"><b>Track.</b> A second query compares each month with the previous month and the previous year.</li>
+        <li data-i18n="proj.fly.how4"><b>Test.</b> Results are checked against an independent pandas calculation.</li>
       </ul>
-
-      <div class="visual-panel hud reveal">
-        <div class="corner tl"></div><div class="corner br"></div>
-        <div class="vp-head">
-          <h3 data-i18n="pda.chart1.title">Decision turnaround</h3>
-          <span class="vp-sub" data-i18n="pda.chart1.sub">Before vs. after shared KPI dashboards</span>
-        </div>
-        <div class="bar-compare">
-          <div class="bc-row">
-            <div class="bc-label"><span data-i18n="pda.chart1.row1">Before shared dashboards</span> <span class="bc-val" data-i18n="pda.chart1.row1v">~2 days</span></div>
-            <div class="bc-track"><div class="bc-fill dim" data-grow-width="100%" style="width:0"></div></div>
-          </div>
-          <div class="bc-row">
-            <div class="bc-label"><span data-i18n="pda.chart1.row2">With Looker Studio dashboards</span> <span class="bc-val" data-i18n="pda.chart1.row2v">A few hours</span></div>
-            <div class="bc-track"><div class="bc-fill" data-grow-width="10%" style="width:0"></div></div>
-          </div>
-        </div>
-        <div class="honesty-note">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-          <span data-i18n="pda.chart1.note">"A few hours" is an approximate figure from the original write-up, not a tracked precise number — the bar length is illustrative of the scale of the improvement.</span>
-        </div>
-      </div>
-
-      <h2 data-i18n="pda.h2_results">Results</h2>
-      <p data-i18n="pda.p_results">With shared dashboards and agreed-upon KPI definitions in place, decision turnaround on operational questions dropped from roughly two days to a few hours, and recurring reporting freed up about 8 hours a week previously spent assembling numbers by hand.</p>
+      <h2 data-i18n="pd.results">Results</h2>
+      <p data-i18n="proj.fly.res">The dictionary also records where definitions diverge. For example, the dashboard measures lateness at departure and the SQL measures it at arrival, so their on-time rates differ slightly.</p>
+      <figure class="chart-figure">
+        <img src="../assets/projects/flight-otp.png" alt="On-time arrival by month, from the SQL trend query." loading="lazy">
+        <figcaption data-i18n="proj.fly.fig1">On-time arrival by month, from the SQL trend query.</figcaption>
+      </figure>
+      <h2 data-i18n="pd.limits">Limits</h2>
+      <p data-i18n="proj.fly.lim">Delays are drawn independently for each flight. Real delays cascade through an aircraft's day. Airline names are real, but the figures are not.</p>
     </div>
-
     <aside>
       <div class="side-card hud reveal">
-        <h4 data-i18n="pd.impact">Impact</h4>
-        <div class="result-list">
-          <div><div class="r-value">2M+</div><div class="r-label" data-i18n="pda.impact1">Records analyzed</div></div>
-          <div><div class="r-value">12</div><div class="r-label" data-i18n="pda.impact2">Critical KPIs defined</div></div>
-          <div><div class="r-value">6</div><div class="r-label" data-i18n="pda.impact3">Looker Studio dashboards, 3 teams</div></div>
-          <div><div class="r-value" data-i18n="pda.impact4v">2 days → hrs</div><div class="r-label" data-i18n="pda.impact4">Decision turnaround</div></div>
-        </div>
+        <h4 data-i18n="pd.code">Code</h4>
+        <a class="btn btn-outline" style="width:100%; justify-content:center;" href="https://github.com/Cheikhnag05/flight-ops-analytics" target="_blank" rel="noopener" data-i18n="pd.viewrepo">View the repository</a>
       </div>
       <div class="side-card hud reveal reveal-d1">
         <h4 data-i18n="pd.stack">Stack</h4>
-        <div class="chip-list">
-          <span class="chip">SQL</span><span class="chip">BigQuery</span><span class="chip">Looker Studio</span><span class="chip">Python</span>
-        </div>
+        <div class="chip-list"><span class="chip">SQL</span><span class="chip">DuckDB</span><span class="chip">FastAPI</span><span class="chip">React</span></div>
       </div>
       <div class="side-card hud reveal reveal-d2">
-        <h4 data-i18n="pd.code">Code</h4>
-        <p class="mono" style="font-size:0.85rem; color:var(--text-mute); margin:0 0 12px;" data-i18n="pda.code_internal">This work lived in internal Turkish Airlines systems, so the repo isn't public — happy to walk through the approach directly.</p>
-        <a class="btn btn-outline" style="width:100%; justify-content:center;" href="../contact.html" data-i18n="pd.getintouch">Get in touch</a>
+        <h4 data-i18n="pd.why">Related work experience</h4>
+        <p style="font-size:0.9rem; margin:0;" data-i18n="proj.fly.why">At Turkish Airlines I defined 12 KPIs with airport operations and built the data dictionary. This project is separate and uses none of that data.</p>
       </div>
     </aside>
   </div>
-
   <div class="wrap">
     <div class="project-nav">
-      <a href="network-anomaly-detection.html">← <span data-i18n="pda.nav_prev">Network Anomaly Detection</span></a>
-      <a href="telecom-west-africa-market.html"><span data-i18n="pda.nav_next">Telecom West Africa Market</span> →</a>
+      <a href="../projects.html">← <span data-i18n="pd.all">All projects</span></a>
+      <a href="telecom-west-africa-market.html"><span data-i18n="proj.mkt.title">West Africa Telecom Market Model</span> →</a>
     </div>
   </div>
 </section>
