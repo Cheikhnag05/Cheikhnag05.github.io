@@ -149,6 +149,19 @@
     <div class="card-grid">
 
       <article class="project-card hud reveal">
+        <div class="tag-row"><span class="tag">BigQuery SQL</span><span class="tag">DuckDB</span><span class="tag">Python</span><span class="tag">Statistics</span></div>
+        <h3 data-i18n="proj.hfd.title">Houston Flight Delays</h3>
+        <p class="project-org" data-i18n="pd.badge_real">Personal project · real public data</p>
+        <p class="desc" data-i18n="proj.hfd.desc">When a plane reaches Houston late, what decides whether its next flight leaves late too? A year of US government flight records.</p>
+        <div class="mini-stats">
+          <div><div class="m-value" data-i18n="proj.hfd.stat1v">344K</div><div class="m-label" data-i18n="proj.hfd.stat1">Real flights</div></div>
+          <div><div class="m-value" data-i18n="proj.hfd.stat2v">27%</div><div class="m-label" data-i18n="proj.hfd.stat2">Leave late with 90+ min on the ground</div></div>
+          <div><div class="m-value" data-i18n="proj.hfd.stat3v">98%</div><div class="m-label" data-i18n="proj.hfd.stat3">Leave late with 45-59 min</div></div>
+        </div>
+        <a class="card-link" href="projects/houston-flight-delays.html"><span data-i18n="proj.readcase">See the project</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </article>
+
+      <article class="project-card hud reveal reveal-d1">
         <div class="tag-row"><span class="tag">SQL Server</span><span class="tag">T-SQL</span><span class="tag">Python</span><span class="tag">Statistics</span></div>
         <h3 data-i18n="proj.iah.title">IAH International Arrivals</h3>
         <p class="project-org" data-i18n="pd.badge_real">Personal project · real public data</p>
@@ -161,7 +174,20 @@
         <a class="card-link" href="projects/iah-international-arrivals.html"><span data-i18n="proj.readcase">See the project</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
       </article>
 
-      <article class="project-card hud reveal reveal-d1">
+      <article class="project-card hud reveal reveal-d2">
+        <div class="tag-row"><span class="tag">Python</span><span class="tag">DuckDB</span><span class="tag">GeoPandas</span><span class="tag">Statistics</span></div>
+        <h3 data-i18n="proj.mob.title">Mobile Network Quality: Senegal and Texas</h3>
+        <p class="project-org" data-i18n="pd.badge_real">Personal project · real public data</p>
+        <p class="desc" data-i18n="proj.mob.desc">Is mobile internet getting faster, and where is it still slow? 3.6 million speed tests over 15 quarters.</p>
+        <div class="mini-stats">
+          <div><div class="m-value" data-i18n="proj.mob.stat1v">3.6M</div><div class="m-label" data-i18n="proj.mob.stat1">Real speed tests</div></div>
+          <div><div class="m-value" data-i18n="proj.mob.stat2v">+70%</div><div class="m-label" data-i18n="proj.mob.stat2">Senegal, 2023 to 2024</div></div>
+          <div><div class="m-value" data-i18n="proj.mob.stat3v">+3%</div><div class="m-label" data-i18n="proj.mob.stat3">Senegal, 2025 to 2026 (no clear change)</div></div>
+        </div>
+        <a class="card-link" href="projects/mobile-network-quality.html"><span data-i18n="proj.readcase">See the project</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </article>
+
+      <article class="project-card hud reveal reveal-d3">
         <div class="tag-row"><span class="tag">SQL</span><span class="tag">DuckDB</span><span class="tag">T-SQL</span><span class="tag">Data quality</span></div>
         <h3 data-i18n="proj.cdr.title">Telecom CDR Reconciliation</h3>
         <p class="project-org" data-i18n="pd.badge">Personal project · simulated data</p>
@@ -172,32 +198,6 @@
           <div><div class="m-value" data-i18n="proj.cdr.stat3v">6</div><div class="m-label" data-i18n="proj.cdr.stat3">Controls that stop a bad run</div></div>
         </div>
         <a class="card-link" href="projects/telecom-cdr-reconciliation.html"><span data-i18n="proj.readcase">See the project</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
-      </article>
-
-      <article class="project-card hud reveal reveal-d2">
-        <div class="tag-row"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">Streamlit</span><span class="tag">Random Forest</span></div>
-        <h3 data-i18n="proj.net.title">Network Telemetry Anomaly Detection</h3>
-        <p class="project-org" data-i18n="pd.badge">Personal project · simulated data</p>
-        <p class="desc" data-i18n="proj.net.desc">A Random Forest and Streamlit dashboard that find network incidents in hourly cell telemetry, tested on weeks the model never saw.</p>
-        <div class="mini-stats">
-          <div><div class="m-value" data-i18n="proj.net.stat1v">72 / 74</div><div class="m-label" data-i18n="proj.net.stat1">Incidents detected</div></div>
-          <div><div class="m-value" data-i18n="proj.net.stat2v">0.74</div><div class="m-label" data-i18n="proj.net.stat2">PR-AUC (baseline: 0.07)</div></div>
-          <div><div class="m-value" data-i18n="proj.net.stat3v">10 / day</div><div class="m-label" data-i18n="proj.net.stat3">False-alarm hours, 60 cells</div></div>
-        </div>
-        <a class="card-link" href="projects/network-anomaly-detection.html"><span data-i18n="proj.readcase">See the project</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
-      </article>
-
-      <article class="project-card hud reveal reveal-d3">
-        <div class="tag-row"><span class="tag">Python</span><span class="tag">A/B testing</span><span class="tag">SciPy</span><span class="tag">Jupyter</span></div>
-        <h3 data-i18n="proj.exp2.title">Experimentation, SRM &amp; Metric Trees</h3>
-        <p class="project-org" data-i18n="pd.badge">Personal project · simulated data</p>
-        <p class="desc" data-i18n="proj.exp2.desc">A notebook that takes a search-ranking A/B test from assignment to launch decision, and checks each statistical choice by simulation.</p>
-        <div class="mini-stats">
-          <div><div class="m-value" data-i18n="proj.exp2.stat1v">10.4%</div><div class="m-label" data-i18n="proj.exp2.stat1">False positives, naive test</div></div>
-          <div><div class="m-value" data-i18n="proj.exp2.stat2v">5.7%</div><div class="m-label" data-i18n="proj.exp2.stat2">False positives, delta method</div></div>
-          <div><div class="m-value" data-i18n="proj.exp2.stat3v">23%</div><div class="m-label" data-i18n="proj.exp2.stat3">False positives with daily peeking</div></div>
-        </div>
-        <a class="card-link" href="projects/experimentation-srm-metric-tree.html"><span data-i18n="proj.readcase">See the project</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
       </article>
 
     </div>
